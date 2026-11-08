@@ -51,12 +51,6 @@ export class UserInfoService extends BaseCursorPagedService<IUserInfoView, IUser
   deleteComment = (id: number | string): Observable<void> =>
     this.http.delete<void>(`${this.baseUrl}/api/${this.targetType}/comments/${id}`);
 
-  // toggleLike = (id: number | string): Observable<{ isLiked: boolean; likeCount: number }> =>
-  //   this.http.post<{ isLiked: boolean; likeCount: number }>(
-  //     `${this.baseUrl}/api/${this.targetType}/comments/Likes/${id}`,
-  //     {},
-  //   );
-
   toggleReaction = (id: number | string, type: ReactionType): Observable<IReactionResponse> =>
     this.http.post<IReactionResponse>(
       `${this.baseUrl}/api/${this.targetType}/comments/Reactions/${id}`,

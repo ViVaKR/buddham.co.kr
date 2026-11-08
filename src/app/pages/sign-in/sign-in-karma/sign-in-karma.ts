@@ -78,7 +78,6 @@ export default class SignInKarma extends BaseFormDirective {
 
   override async onSubmit(event: MouseEvent): Promise<void> {
     event.preventDefault();
-    console.log(this.form.value);
     this.fbService.markAllTouched(this.form);
     await this.command.execute(this.form);
   }
