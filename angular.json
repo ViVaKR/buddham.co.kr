@@ -56,10 +56,10 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css", "src/styles.scss"],
-            "scripts": [],
-            "allowedCommonJsDependencies": [],
-            "polyfills": ["@angular/localize/init"]
+            "styles": [ "src/styles.css", "src/styles.scss" ],
+            "scripts": [ ],
+            "allowedCommonJsDependencies": [ ],
+            "polyfills": [ "@angular/localize/init" ]
           },
           "configurations": {
             "production": {
@@ -80,6 +80,11 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "options": {
+            "host": "127.0.0.1",
+            "port": 4200,
+            "allowedHosts": [ "hub.kimbumjun.com" ]
+          },
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {

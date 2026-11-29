@@ -2,7 +2,7 @@
 set -e
 
 APP_NAME="buddham"
-REMOTE_HOST="Ubuntu-server"
+REMOTE_HOST="ubuntu-server"
 REMOTE_BASE_DIR="/var/www/${APP_NAME}"
 LOCAL_DIST_DIR="dist/buddham-co-kr"
 
@@ -32,6 +32,7 @@ echo "${YELLOW}▶ Creating release directory...${NC}"
 ssh ${REMOTE_HOST} "mkdir -p ${REMOTE_RELEASE_DIR}"
 
 echo "${YELLOW}▶ Transferring files...${NC}"
+
 rsync -avz \
     --delete \
     --progress \
@@ -40,6 +41,7 @@ rsync -avz \
     ${REMOTE_HOST}:${REMOTE_RELEASE_DIR}/
 
 echo "${YELLOW}▶ Setting permissions and updating symlink...${NC}"
+
 ssh ${REMOTE_HOST} bash << EOF
     # 권한 변경 (sudo 없이 먼저 시도)
     find ${REMOTE_RELEASE_DIR} -type d -exec chmod 755 {} + 2>/dev/null || true
@@ -53,10 +55,11 @@ EOF
 
 # sudo 권한이 필요한 작업은 별도로 실행
 echo "${YELLOW}▶ Updating ownership (requires sudo)...${NC}"
-# ssh -t ${REMOTE_HOST} "sudo chown -R www-data:www-data ${REMOTE_RELEASE_DIR} && sudo chown -h www-data:www-data ${REMOTE_BASE_DIR}/current"
+
 # 옛날 릴리즈 5개만 보관하고 이전 것은 자동 삭제 (서버에서 실행)
 ssh -t ${REMOTE_HOST} "sudo chown -R www-data:www-data ${REMOTE_RELEASE_DIR} && sudo chown -h www-data:www-data ${REMOTE_BASE_DIR}/current && \
     cd ${REMOTE_BASE_DIR}/releases && ls -dt */ | tail -n +6 | sudo xargs -r rm -rf"
+
 echo ""
 echo "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo "${GREEN}🎉 Deployment successful!${NC}"

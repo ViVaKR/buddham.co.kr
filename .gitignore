@@ -44,3 +44,6 @@ __screenshots__/
 Thumbs.db
 
 /scripts/
+docs/
+api.http
+gen.sh
