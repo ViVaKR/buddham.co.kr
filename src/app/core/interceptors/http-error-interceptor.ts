@@ -4,6 +4,7 @@ import { IBottomSheet } from '@app/core/interfaces/ui/i-bottom-sheet';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { catchError, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
+
 export const SKIP_ERROR_POPUP = new HttpContextToken<boolean>(() => false);
 
 export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
@@ -35,7 +36,9 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       // ✅ msg를 바로 할당
-      let msg: IBottomSheet[] = [{ title: '오류', content: '알 수 없는 오류가 발생했습니다.', success: false }];
+      let msg: IBottomSheet[] = [
+        { title: '오류', content: '알 수 없는 오류가 발생했습니다.', success: false }
+      ];
 
       switch (error.status) {
         // ========== 🌐 네트워크 오류 ==========
@@ -53,7 +56,13 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
         // ========== 🚫 권한 오류 ==========
         case 403:
           {
-            msg = [{ title: '(403) 접근 거부', content: `접근할 권한이 없습니다: ${error.message}`, success: false }];
+            msg = [
+              {
+                title: '(403) 접근 거부',
+                content: serverMessage(error) ?? '접근할 권한이 없습니다.',
+                success: false
+              }
+            ];
           }
           break;
 
@@ -70,7 +79,7 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
             msg = [
               {
                 title: '(404) 찾을 수 없음',
-                content: '요청한 리소스를 찾을 수 없습니다.',
+                content: serverMessage(error) ?? '요청한 리소스를 찾을 수 없습니다.',
                 success: false,
               },
             ];
@@ -173,30 +182,34 @@ function parseErrorMessage(error: HttpErrorResponse): string {
   }
 
   // 1️⃣ error.error가 문자열
-  if (typeof error.error === 'string') {
-    return error.error;
-  }
+  if (typeof error.error === 'string') return error.error;
 
   // 2️⃣ error.error.message 존재
-  if (error.error?.message) {
-    return error.error.message;
-  }
+  if (error.error?.message) return error.error.message;
 
   // 3️⃣ error.error.title 존재 (ASP.NET ProblemDetails)
-  if (error.error?.title) {
-    return error.error.title;
-  }
+  if (error.error?.title) return error.error.title;
 
   // 4️⃣ error.message (HttpErrorResponse 자체)
-  if (error.message) {
-    return error.message;
-  }
+  if (error.message) return error.message;
 
   // 5️⃣ 기본 메시지
   return '요청 처리 중 오류가 발생했습니다.';
 }
+
 // 헬퍼 함수로 통합
 function isNginxHtmlResponse(body: unknown): boolean {
   return typeof body === 'string'
     && (body.includes('<!DOCTYPE') || body.includes('<html'));
+}
+
+/**
+ * 서버가 Result 형태로 내려준 message. (없으면 undefined)
+ * 계정 잠김(403) 같은 경우 Angular 의 "Http failure response..." 대신 서버 메시지를 그대로 보여주기 위함.
+ */
+function serverMessage(error: HttpErrorResponse): string | undefined {
+  const body = error.error;
+  return body && typeof body === 'object' && typeof body.message === 'string' && body.message
+    ? body.message
+    : undefined;
 }

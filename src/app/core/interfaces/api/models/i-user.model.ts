@@ -17,7 +17,6 @@ export interface IUserView extends IUserBase {
   emailConfirmed: boolean;
   accessFailedCount: number;
   twoFactorEnabled?: boolean;
-  trustedDeviceKey?: string;
   lastLoginAt?: string;
   lastLoginIP?: string;
   createdAt: string;
@@ -29,25 +28,3 @@ export interface IUserPayload extends IUserBase {
   id?: string;
   rowVersion?: string;
 }
-
-// export interface IUserDetailModel {
-//   id: string;
-//   fullName: string;
-//   pseudonym: string;
-//   email: string;
-//   emailConfirmed?: boolean;
-//   accessFailedCount: number;
-//   twoFactorEnabled?: boolean;
-//   avatar?: string;
-//   trustedDeviceKey?: string;
-//   provider: string;
-//   createdAt: string;
-//   updatedAt?: string;
-//   timeZone?: string;
-//   locale?: string;
-//   isActive: boolean;
-//   lastLoginAt?: string;
-//   lastLoginIP?: string;
-//   introduction?: string
-//   roles?: IUserRoleRequest[];
-// }

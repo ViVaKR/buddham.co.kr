@@ -24,7 +24,7 @@ export default class TwoFactorDisableDialog {
 
   confirm() {
     this.twoFactorService
-      .disable2Fa()
+      .disable2Fa('', '')
       .pipe(
         tap(() => {
           this.alertService.openSheet([{ title: '완료', content: '2단계 인증이 해제되었습니다.' }]);

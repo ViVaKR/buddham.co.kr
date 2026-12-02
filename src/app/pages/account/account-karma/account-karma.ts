@@ -112,7 +112,7 @@ export default class AccountKarma extends AsyncFormDirective<
     validators: [Validators.minLength(2), Validators.maxLength(50)],
     asyncValidators: [
       UniqueValidators.createDuplicateValidator((v: string): Observable<boolean> => {
-        // 💡 [핵심 함정 방어] 입력한 값이 '현재 내 필명'과 같다면 
+        // 💡 [핵심 함정 방어] 입력한 값이 '현재 내 필명'과 같다면
         // 서버에 굳이 쿼리 날리지 않고 바로 중복 없음(null)으로 통과시킴!
         const currentPseudonym = this.form()?.get('pseudonym')?.value;
         if (v === currentPseudonym) {
@@ -138,7 +138,7 @@ export default class AccountKarma extends AsyncFormDirective<
 
     // 🔥 1. 전지전능한 신(Admin)인가? 묻지도 따지지도 말고 프리패스!
     if (this.userStore.isAdmin()) return true;
-    return currentUser()?.id === targetid;
+    return currentUser?.id === targetid;
   });
 
   constructor() {

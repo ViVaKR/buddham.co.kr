@@ -18,7 +18,7 @@ export class UserStore extends BaseService {
 
   // ── 2. 외부 노출용 시그널 (완벽하게 일원화) ──────────────────────────
   readonly user = this._user.asReadonly();
-  readonly currentUser = computed(() => this._user);
+  readonly currentUser = this.user;
   readonly isInitialized = this._isInitialized.asReadonly();
   readonly isLoggedIn = computed(() => this._user() !== null);
 

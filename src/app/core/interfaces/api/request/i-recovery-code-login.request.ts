@@ -1,4 +1,4 @@
 export interface IRecoveryCodeLoginRequest {
-    email: string;
+    twoFactorToken: string;
     recoveryCode: string;
 }

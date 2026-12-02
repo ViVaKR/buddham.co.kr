@@ -3,33 +3,29 @@ import { IReply } from "@app/core/interfaces/ui/i-reply";
 
 export interface IUserInfoBase {
   userName?: string;
-  email: string;
-  fullName: string;
-  pseudonym: string;
-  avatar?: string;
-  provider: string;
+  email: string; // 4
+  fullName: string; // 2
+  pseudonym: string; // 3
+  avatar?: string; // 8
+  provider: string; // 9
   introduction?: string;
-  rowVersion?: string;
-  roles?: IUserRoleRequest[];
+  rowVersion?: string; // 17
+  roles?: IUserRoleRequest[]; // 18
 }
 
 export interface IUserInfoView extends IUserInfoBase {
-  id: string;
-  normalizedUserName?: string;
-  normalizedEmail?: string;
-  emailConfirmed?: boolean;
-  accessFailedCount: number;
-  twoFactorEnabled?: boolean;
-  createdAt: string;
-  updatedAt?: string;
+  id: string; // 1
+  emailConfirmed?: boolean; // 5
+  accessFailedCount: number; // 6
+  twoFactorEnabled?: boolean; // 7
+  createdAt: string; // 10
+  updatedAt?: string; // 11
   isDeleted: boolean;
-  lockoutEnabled: boolean;
-  lockoutEnd?: string;
-  lastLoginAt?: string;
-  lastLoginIP?: string;
-  timeZone?: string;
-  locale?: string;
-  isActive: boolean;
+  lastLoginAt?: string; // 15
+  lastLoginIP?: string; // 16
+  timeZone?: string; // 12
+  locale?: string; // 13
+  isActive: boolean; // 14
 }
 
 export interface IUserInfoPayload extends IUserInfoBase {

@@ -16,10 +16,7 @@ export function createSignInFormConfig(): IFormConfig<ISignInModel> {
         validators: [Validators.required, Validators.minLength(6), Validators.maxLength(50)],
         updateOn: 'change'
       },
-      ipAddress: {
-        defaultValue: '',
-        validators: [Validators.minLength(7)]
-      }
+      // ipAddress 필드 삭제: 접속 IP 는 서버가 직접 읽는다 (클라이언트가 보낸 값은 위조 가능)
     },
   };
 }

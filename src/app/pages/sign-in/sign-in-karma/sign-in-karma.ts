@@ -38,14 +38,8 @@ export default class SignInKarma extends BaseFormDirective {
   private readonly formConfig = createSignInFormConfig();
   form: FormGroup<FormControlsOf<ISignInModel>> = this.fbService.build(this.formConfig);
 
-  constructor() {
-    super();
-    effect(() => {
-      const ip = this.ipInfoService.getPublicIpAddress.value()?.ip;
-      if (ip)
-        this.form.controls.ipAddress.setValue(ip);
-    });
-  }
+  // IpInfoService(외부 공인 IP 조회) 와 ipAddress 필드 제거:
+  // 접속 IP 는 서버(SessionIssuer)가 HttpContext 에서 직접 기록한다.
 
   togglePassword(event: MouseEvent) {
     event.preventDefault();
