@@ -38,7 +38,9 @@ export default class AccountMandala {
   readonly alert = inject(AlertService);
   protected loader = inject(LoaderService);
   readonly navigator = inject(BaseNavigatorService);
+  readonly router = inject(Router);
   public readonly loading = signal(false);
+
   isShow = signal<boolean>(false);
 
   dailySutra = `모든 존재는 무상하다. 정진하여 해탈을 이루라.
@@ -145,7 +147,6 @@ export default class AccountMandala {
     this.fileSize.set({ formatedSize: '0 Bytes', size: 0 });
   }
 
-  readonly router = inject(Router);
 
   async onWithdraw(event: MouseEvent): Promise<void> {
     event.preventDefault();

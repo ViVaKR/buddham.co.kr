@@ -136,7 +136,7 @@ export default class AccountKarma extends AsyncFormDirective<
 
     if (!currentUser || !targetid) return false;
 
-    // 🔥 1. 전지전능한 신(Admin)인가? 묻지도 따지지도 말고 프리패스!
+    // 🔥 1. Check Admin 인가
     if (this.userStore.isAdmin()) return true;
     return currentUser?.id === targetid;
   });
@@ -208,7 +208,7 @@ export default class AccountKarma extends AsyncFormDirective<
     this.updateFullNameAction$.next({ id: id, fullName: newFullName });
   }
 
-  // ✨ [공통 뒷정리 쇼] 이것도 메서드로 빼두면 중복 코드가 사라집니다!
+  // ✨ [공통 뒷정리] 이것도 메서드로 빼두면 중복 코드가 사라짐
   private handleUpdateSuccess(type: '필명' | '법명'): void {
     const isPseudonym = type === '필명';
     const ctrl = isPseudonym ? this.editPseudonymCtrl : this.editFullNameCtrl;
@@ -217,7 +217,6 @@ export default class AccountKarma extends AsyncFormDirective<
     this.form()?.get(formKey)?.setValue(currentNewValue!);
     this.isHide.set(true);
     ctrl.reset();
-    // ctrl.markAsTouched();
     this.alertService.openSheet([{ title: `${type}수정완료` }]);
   }
 
