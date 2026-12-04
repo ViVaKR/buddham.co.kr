@@ -26,7 +26,6 @@ export default class GuideSamsara {
   readonly selectedData = signal<IGuideView | null>(null);
   readonly columns = GUIDE_COLUMNS;
 
-  // 🔥 3개 타입 아규먼트 명시
   readonly threadConfig: IThreadConfig<
     IGuideView, // T
     IGuideComment, // U

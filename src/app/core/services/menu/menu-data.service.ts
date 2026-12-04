@@ -1,4 +1,4 @@
-import { computed, inject, Injectable } from '@angular/core';
+import { computed, inject, Injectable, Service } from '@angular/core';
 import { IMenuItem } from '@app/core/interfaces/i-menu-config';
 import { SignOutService } from '@app/core/services/auth/sign-out.service';
 import { MenuCreateService } from '@app/core/services/menu/menu-create.service';
@@ -15,7 +15,7 @@ export const flattenMenus = (groups: IMenuItem[], withParentUrl = false): IMenuI
     })),
   );
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class MenuDataService extends MenuFilterService {
   private create = inject(MenuCreateService);
 

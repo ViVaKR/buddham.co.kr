@@ -8,7 +8,7 @@ export const Role = {
   User: 'User',
   Guest: 'Guest',
   Banned: 'Banned',
-} as const;
+} as const
 
 
 // ── 역할 그룹 (라우트/메뉴 roleOverrides 에서 사용) ────────────

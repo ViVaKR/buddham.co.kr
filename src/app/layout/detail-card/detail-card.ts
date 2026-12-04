@@ -42,15 +42,6 @@ export class DetailCard<T extends IEntity> {
     private currencyPipe: CurrencyPipe,
   ) { }
 
-  ngOnInit() {
-    console.log('---> ', this.data())
-  }
-
-  /**
-   *  '1억 개 필드'를 위한 차세대 포맷터
-   * @param element 데이터 객체 (T)
-   * @param col 컬럼 정의 (IColumnDef)
-   */
   formatValue(element: T, col: IColumnDef): string {
 
     const value = element[col.key];

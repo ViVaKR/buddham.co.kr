@@ -45,7 +45,6 @@ export class GuideService extends BaseCursorPagedService<IGuideView, IGuidePaylo
   deleteComment = (id: number | string): Observable<void> =>
     this.http.delete<void>(`${this.commentUrl}/CommentDelete/${id}`);
 
-  // 5. 리액션 : POST GuideComments/Reactions/{id}?reactionType=...
   toggleReaction = (id: number | string, type: ReactionType): Observable<IReactionResponse> =>
     this.http.post<IReactionResponse>(`${this.commentUrl}/Reactions/${id}`, null, {
       params: { reactionType: type },
@@ -53,6 +52,6 @@ export class GuideService extends BaseCursorPagedService<IGuideView, IGuidePaylo
 
   getAvatar = (comment: IGuideComment): string =>
     comment.avatar
-      ? `${this.baseUrl}/Avatars/${comment.userId}/${comment.avatar}`
+      ? `${this.baseUrl}${comment.avatar}`
       : `${this.baseUrl}/Avatars/buddha.png`;
 }

@@ -23,14 +23,6 @@ export class UserStore extends BaseService {
   readonly isLoggedIn = computed(() => this._user() !== null);
 
   // ── 아바타 ─────────────────────────────────────────────────────
-  // readonly avatar = computed(() => {
-  //   const user = this._user(); // 원본 직결
-  //   if (!user || !user.avatar) return this.defaultAvatar;
-  //   // 2. 캐시 방지(Cache Busting)를 위한 타임스탬프 추가
-  //   const timestamp = new Date().getTime();
-  //   const fullPath = user.avatar?.startsWith('/') ? user.avatar : `/${this.defaultAvatar}`;
-  //   return `${this.apiUrl}${fullPath}?v=${timestamp}`;
-  // });
 
   readonly avatar = computed(() => {
     const path = this._user()?.avatar?.trim();

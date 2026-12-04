@@ -21,7 +21,7 @@ import { TextStyleConfig, TextStyleSelector } from "@app/layout/text-style-selec
 import { ScrollTo } from "@app/layout/scroll-to/scroll-to";
 import { getBrowserLocale, getBrowserTimeZone, LOCALES } from '@app/shared/utility/utility';
 import { MatIconModule } from '@angular/material/icon';
-import { catchError, exhaustMap, finalize, Observable, of, Subject } from 'rxjs';
+import { catchError, EMPTY, exhaustMap, finalize, firstValueFrom, Observable, of, Subject } from 'rxjs';
 import { IFileRequest } from '@app/core/interfaces/api/request/i-file.request';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { TruncatePipe } from "../../../core/pipes/truncate-pipe";
@@ -146,9 +146,8 @@ export default class AccountKarma extends AsyncFormDirective<
     // 👁️ 생성자 시그널 감시 부대에서 권한 체크!
     effect(() => {
       // 💡 만약 권한이 없다면 무식하게 튕겨내거나 홈으로 쫓아내기!
-      if (!this.canAccess()) {
-        this.router.navigate([Paths.Home.url]);
-      }
+      if (!this.userStore.isInitialized()) return;
+      if (!this.canAccess()) this.router.navigate([Paths.Home.url]);
     });
     this.initActionPipelines();
     this.initSignalEffects();
@@ -158,17 +157,22 @@ export default class AccountKarma extends AsyncFormDirective<
   private initActionPipelines(): void {
     // 필명 수정 파이프라인
     this.updatePseudonymAction$.pipe(
-      exhaustMap(payload => this.userService.updatePseudonym(this.id()!, payload))
-    ).subscribe({
-      next: () => this.handleUpdateSuccess('필명')
-    });
+      exhaustMap(payload => this.userService.updatePseudonym(this.id()!, payload).pipe(
+        catchError(() => {
+          this.alert.openSheet([{ title: '필명 수정 실패' }]);
+          return EMPTY;
+        })
+      ))).subscribe(() => this.handleUpdateSuccess('필명'));
 
     // * [법명] 수정 파이프라인
     this.updateFullNameAction$.pipe(
-      exhaustMap(payload => this.userService.updateFullName(this.id()!, payload))
-    ).subscribe({
-      next: () => this.handleUpdateSuccess('법명')
-    });
+      exhaustMap(payload => this.userService.updateFullName(this.id()!, payload).pipe(
+        catchError(() => {
+          this.alert.openSheet([{ title: '법명 수정 실패' }]);
+          return EMPTY;
+        })
+      ))
+    ).subscribe(() => this.handleUpdateSuccess('법명'));
   }
 
   // 👁️ [메서드 분리 2] 시그널 감시 이펙트 부대
@@ -217,6 +221,7 @@ export default class AccountKarma extends AsyncFormDirective<
     this.form()?.get(formKey)?.setValue(currentNewValue!);
     this.isHide.set(true);
     ctrl.reset();
+    void this.syncStore();
     this.alertService.openSheet([{ title: `${type}수정완료` }]);
   }
 
@@ -306,23 +311,28 @@ export default class AccountKarma extends AsyncFormDirective<
   }
 
   private doUpload(): void {
+
     if (this.loading()) return;
 
     const file = this.selectedFile();
+
     if (!file) {
       this.fileErrorMessage.set('파일을 먼저 선택해 주세요.');
       return;
     }
-    this.fileErrorMessage.set('');
-    this.loading.set(true);
-    this.loader.show();
 
+    // id 가 없으면 로더가 계속 도는 문제가 발생 할 수 있으므로
+    // id 검사를 로더보다 먼저 하기.
     const id = this.id();
-
     if (!id) {
       this.fileErrorMessage.set('회원정보가 없습니다. 로그인 후 다시 시동하여 주세요.');
       return;
     }
+
+    this.fileErrorMessage.set('');
+    this.loading.set(true);
+    this.loader.show();
+
     const upload$: Observable<IDataResponse<IFileRequest> | null>
       = this.fileManagerService.upload$(file, 'avatar', { targetUserId: id });
 
@@ -353,15 +363,12 @@ export default class AccountKarma extends AsyncFormDirective<
             this.avatarPath.set(newAvatarPath);
           }
 
-          this.alert.openSheet([
-            {
-              title: '업로드 완료',
-              content: res.message,
-            },
-          ]);
-          setTimeout(() => {
-            this.reset();
-          }, 1_000);
+          this.alert.openSheet([{ title: '업로드 완료', content: res.message, },]);
+
+          void this.syncStore();
+
+          setTimeout(() => { this.reset(); }, 1_000);
+
         } else {
           this.reset();
         }
@@ -375,10 +382,28 @@ export default class AccountKarma extends AsyncFormDirective<
     this.navigator.to([Paths.Account.url]);
   }
 
+  private async syncStore(): Promise<void> {
+    const id = this.id();
+    // 관리자가 남의 정보를 고칠 때 내 정보가 덮이지 않도록 방어
+    // if (!id || id !== this.userStore.userId()) return;
+    if (!id || id !== this.userStore.userId()) return; // 본인일 때만
+
+    try {
+      const res = await this.service.readById(id);
+      if (res.content) {
+        this.userStore.patchUser(res.content);
+        this.userPseudonym.set(res.content.pseudonym ?? '');
+      }
+    } catch {
+      this.alert.openSheet([{ title: '갱신 실패', content: '저장 후 정보를 다시 읽지 못했습니다.' }]);
+    }
+  }
+
   override async onSubmit(event: MouseEvent): Promise<void> {
     event.preventDefault();
     const frm = this.form();
     if (!frm) return;
-    await this.command.execute(frm);
+    const ok = await this.command.execute(frm);
+    if (ok) await this.syncStore();
   }
 }

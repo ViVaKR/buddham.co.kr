@@ -196,7 +196,7 @@ export class ReplyBoard<T extends IThreadable, U extends IReply, R extends ILike
     const userId = reply?.userId;
     const avatar = reply?.avatar;
     if (avatar == null) return this.defaultAvatar();
-    return `${this.baseUrl}/Avatars/${userId}/${avatar}`;
+    return `${this.baseUrl}${avatar}`;
   }
 
   onReplyClick(item: U): void {
@@ -208,6 +208,7 @@ export class ReplyBoard<T extends IThreadable, U extends IReply, R extends ILike
     const target = this.replyTarget();
     const content = this.replyContent().trim();
     if (!target || !content) return;
+
 
     this.createReplyFn()(target, content)
       .pipe(takeUntilDestroyed(this.destroyRef))

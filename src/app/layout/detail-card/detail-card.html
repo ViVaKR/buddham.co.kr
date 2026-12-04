@@ -12,7 +12,8 @@
         @if ($index === 0) {
         <h3 class="text-xl font-bold text-slate-800 tracking-tight">{{ el()[col.key] }}</h3>
         } @else {
-        <p class="text-xs text-slate-400 font-poppins uppercase tracking-widest">{{ el()[col.key] }}</p>
+        <p class="text-xs text-slate-400 font-poppins uppercase tracking-widest">
+          {{ el()[col.key] }}</p>
         }
         }
         <!-- 🔥 sub-header 를 제목 바로 아래로! -->
@@ -54,7 +55,8 @@
       <div class="flex flex-col gap-1">
         <span class="text-xs text-slate-400">{{ col.label }}</span>
         <span class="text-sm font-semibold text-slate-700">
-          {{ formatValue(el(), col) }} </span>
+          {{ formatValue(el(), col) }}
+        </span>
       </div>
     </div>
     }
@@ -85,7 +87,6 @@
     <div class="text-xs text-slate-400 flex items-center gap-1">
       <span class="font-medium">{{ col.label }}:</span>
       <span>
-        <!--              {{ el()[col.key] }}-->
         {{ formatValue(el(), col) }}
       </span>
     </div>

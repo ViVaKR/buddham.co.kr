@@ -8,6 +8,6 @@ export class AvatarUrlPipe implements PipeTransform {
     if (!user || !user.avatar) {
       return 'assets/images/boy-2.webp';
     }
-    return `${environment.api.main}/Avatars/${user.id}/${user.avatar}`;
+    return `${environment.api.main}${user.avatar}`;
   }
 }

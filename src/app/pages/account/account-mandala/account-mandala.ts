@@ -43,8 +43,7 @@ export default class AccountMandala {
 
   isShow = signal<boolean>(false);
 
-  dailySutra = `모든 존재는 무상하다. 정진하여 해탈을 이루라.
- 諸行無常 — 제행무상, 시생멸법 (是生滅法)`;
+  dailySutra = `모든 존재는 무상하다. 정진하여 해탈을 이루라. 諸行無常 — 제행무상, 시생멸법 (是生滅法)`;
 
   errorMessage = signal('');
   fileSize = signal({ formatedSize: '0 Bytes', size: 0 });
@@ -148,7 +147,7 @@ export default class AccountMandala {
   }
 
 
-  async onWithdraw(event: MouseEvent): Promise<void> {
+  async onWidraw(event: MouseEvent): Promise<void> {
     event.preventDefault();
     const confirmed = await this.alert.openConfirm("가입해제 하시겠습니까?");
     if (!confirmed) return;
@@ -156,9 +155,7 @@ export default class AccountMandala {
   }
 
   goToVipassana(id: string) {
-    this.router.navigate([`${Paths.Account.url}/karma`, id]).then(r => {
-      console.log(r);
-    });
+    this.router.navigate([`${Paths.Account.url}/karma`, id]);
   }
 
   ngOnDestroy() {

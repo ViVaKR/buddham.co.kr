@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Service } from '@angular/core';
 import { IMenuItem } from '@app/core/interfaces/i-menu-config';
 import { getTitle, NavKey, NavKeyType, Paths } from '@app/data/menu-data';
 import { Icons } from '@app/shared/constants/icon.constants';
 
 type RoleOverrides = Partial<Record<NavKeyType, string[]>>;
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class MenuCreateService {
 
   createGroupsByKeys(
