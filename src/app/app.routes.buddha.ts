@@ -43,32 +43,11 @@ export const buddhaRoutes: Routes = [
     loadChildren: () => import('@pages/canon/canon.routes'),
   },
   {
-    path: Paths.Chat.url,
-    loadChildren: () => import('@pages/chat/chat.routes')
-  },
-  {
-    path: Paths.DailySutra.url,
-    loadChildren: () => import('@pages/daily-sutra/daily-sutra.routes'),
-  },
-
-  {
-    path: Paths.Help.url,
-    loadChildren: () => import('@pages/help/help.routes'),
-  },
-  {
     path: Paths.Guide.url,
     loadChildren: () => import('@pages/guide/guide.routes'),
   },
-  {
-    path: Paths.DharmaChat.url,
-    loadChildren: () => import('@pages/dharma-chat/dharma-chat.routes')
-  },
-  {
-    path: Paths.AppleSyscall.url,
-    loadChildren: () => import('@pages/apple-syscall/apple-syscall.routes')
-  },
     {
-        path: Paths.DhammaChat.url,
-        loadChildren: () => import('@pages/dhamma-chat/dhamma-chat.routes')
+        path: Paths.Pitaka.url,
+        loadChildren: () => import('@pages/pitaka/pitaka.routes')
     },
 ] as Routes;

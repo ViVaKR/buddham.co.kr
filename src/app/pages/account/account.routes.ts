@@ -1,5 +1,5 @@
 import { OutletData } from '@app/core/outlet-data/outlet-data.model';
-import { getTitle, Paths } from '@app/data/menu-data';
+import { getTitle, NavKey, Paths } from '@app/data/menu-data';
 import { buildStandardRoutes } from '@app/pages/route.factor';
 import { Icons } from '@app/shared/constants/icon.constants';
 import { Role, Roles } from '@app/shared/constants/roles.contants';
@@ -185,7 +185,7 @@ export default buildStandardRoutes(
 
   /** 4. Account - 라우트 옵션 (route-outlet), IRouteOptions */
   {
-    defaultPath: 'mandala',
+    defaultPath: NavKey.Mandala,
     showHeader: true,
     showLeft: true,
     showBar: true,

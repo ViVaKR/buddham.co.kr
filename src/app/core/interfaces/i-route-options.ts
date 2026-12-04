@@ -6,26 +6,17 @@ export interface IRouteOptions {
   theme?: ThemeType;
   animation?: 'default' | 'slide' | 'zoom' | 'fade' | 'none';
   disabled?: boolean;
-  disabledOverrides?: {
-    mandala?: boolean;
-    samsara?: boolean;
-    karma?: boolean;
-    vipassana?: boolean;
-  };
+
   // ── OutletData 레이아웃 제어 ─────────────
   showLeft?: boolean;    // ✅ 사이드바 (기본 true)
   showHeader?: boolean;  // ✅ 헤더 (기본 true)
   showFooter?: boolean;  // ✅ 푸터 (기본 true)
-  showFooterOverrides?: { // 라우트별 개별 오버라이
-    mandala?: boolean;
-    samsara?: boolean;
-    karma?: boolean;
-    vipassana?: boolean;
-  };
+
   icon?: string;
 
   // ── 전체 showBar 기본값 ──────────────────
   showBar?: boolean; // 전체 기본값
+
   showBarOverrides?: { // 라우트별 개별 오버라이
     mandala?: boolean;
     samsara?: boolean;
@@ -39,8 +30,23 @@ export interface IRouteOptions {
     samsara?: RoleList;
     karma?: RoleList;
     vipassana?: RoleList;
-  }
-  defaultPath?: RouteKey
+  };
+
+  disabledOverrides?: {
+    mandala?: boolean;
+    samsara?: boolean;
+    karma?: boolean;
+    vipassana?: boolean;
+  };
+
+  showFooterOverrides?: { // 라우트별 개별 오버라이
+    mandala?: boolean;
+    samsara?: boolean;
+    karma?: boolean;
+    vipassana?: boolean;
+  };
+
+  defaultPath?: RouteKey;
 }
 
 export type RoleList = typeof Roles[keyof typeof Roles];

@@ -1,12 +1,12 @@
-export interface IAppleSyscallBase {
+export interface IPitakaBase {
   // TODO: 필드를 채워넣으십시오! 🙏
 }
 
-export interface IAppleSyscallView extends IAppleSyscallBase {
+export interface IPitakaView extends IPitakaBase {
   id: number;
   // TODO: 필드를 채워넣으십시오! 🙏
 }
-export interface IAppleSyscallPayload extends IAppleSyscallBase {
+export interface IPitakaPayload extends IPitakaBase {
   id?: number;
   // TODO: 필드를 채워넣으십시오! 🙏
 }

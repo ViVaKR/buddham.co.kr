@@ -1,4 +1,4 @@
-import { getTitle, Paths } from '@app/data/menu-data';
+import { getTitle, NavKey, Paths } from '@app/data/menu-data';
 import { buildStandardRoutes } from '@app/pages/route.factor';
 export default buildStandardRoutes(
   [Paths.Guide.url], // 1
@@ -6,7 +6,7 @@ export default buildStandardRoutes(
   undefined, // 3
   undefined, // 4
   {
-    defaultPath: 'mandala',
+    defaultPath: NavKey.Samsara,
     showHeader: true,
     showLeft: true,
     showFooter: false,

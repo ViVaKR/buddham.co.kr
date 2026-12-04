@@ -1,18 +1,18 @@
 import { Service } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { IAppleSyscallPayload, IAppleSyscallView } from '../interfaces/i-apple-syscall';
+import { IPitakaPayload, IPitakaView } from '../interfaces/i-pitaka';
 import { IResponse } from '@app/core/interfaces/api/i-response';
 import { BaseService } from '@app/core/services/base/base.service';
 
 @Service()
-export class AppleSyscallService extends BaseService {
+export class PitakaService extends BaseService {
 
   // ── READ ─────────────────────────────────
-  list = httpResource<IAppleSyscallView[]>( () => `${this.apiUrl}`);
+  list = httpResource<IPitakaView[]>( () => `${this.apiUrl}`);
 
   // ── CREATE / UPDATE ──────────────────────
-  async upsert(payload: IAppleSyscallPayload, id?: number): Promise<IResponse> {
+  async upsert(payload: IPitakaPayload, id?: number): Promise<IResponse> {
     const res = id
       ? await firstValueFrom(this.http.put<IResponse>(`${this.apiUrl}/Update/${id}`, payload))
       : await firstValueFrom(this.http.post<IResponse>(`${this.apiUrl}/Create`, payload));

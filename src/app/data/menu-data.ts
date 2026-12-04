@@ -134,43 +134,6 @@ export const Paths = {
     navKey: 'mandala' as NavKeyType,
   },
 
-  /**
-   * 6. 법담 (Dhamma Chat) — AI 법우 및 도반 소통의 장
-   */
-  DhammaChat: {
-    url: 'DhammaChat',
-    title: 'DhammaChat',
-    ko: '법담',
-    en: 'Dhamma Chat',
-    hj: '法談',
-    sa: 'Dharma-saṃbhāṣā',
-    pi: 'Dhamma-kathā',
-    akasha: 'dhamma-chat',
-    icon: Icons.NaturePeople,
-    color: 'text-teal-500',
-    tooltip: '법담 (Dhamma Chat)\nAI 법우 및 도반들과 함께 진리를\n묻고 답하는 생생한 지혜의 대화 마당',
-    navKey: 'mandala' as NavKeyType,
-  },
-
-  Chat: {
-    url: 'Chat',
-    title: 'Chat',
-    ko: '법담',
-    en: 'Chat',
-    hj: '法談',
-    sa: 'Dharma-saṃbhāṣā',
-    pi: 'Dhamma-kathā',
-    akasha: 'dhamma-chat',
-    icon: Icons.NaturePeople,
-    color: 'text-teal-500',
-    tooltip: '법담 (Dhamma Chat)\nAI 법우 및 도반들과 함께 진리를\n묻고 답하는 생생한 지혜의 대화 마당',
-    navKey: 'mandala' as NavKeyType,
-  },
-
-  /**
-   * 사인업
-   * 회원가입
-   */
   SignUp: {
     url: 'SignUp',
     title: '발심',
@@ -354,31 +317,6 @@ export const Paths = {
     tooltip: '붓다의 복',
   },
   Error: { url: 'Error', title: '오류' },
-  DailySutra: {
-    url: 'DailySutra',
-    title: 'DailySutra',
-    ko: '',
-    hj: '',
-    en: 'DailySutra',
-    sa: '',
-    pi: '',
-    navKey: '' as NavKeyType,
-    icon: Icons.NaturePeople,
-    tooltip: '',
-  },
-  Help: {
-    url: 'Help',
-    title: 'Help',
-    ko: '안내',
-    hj: '',
-    en: 'Help',
-    sa: '',
-    pi: '',
-    icon: Icons.NaturePeople,
-    color: 'text-sky-600',
-    tooltip: '',
-    navKey: 'mandala' as NavKeyType,
-  },
   Guide: {
     url: 'Guide',
     title: 'Guide',
@@ -488,26 +426,6 @@ export const Paths = {
       roleMatchMode: 'any'
     }
   },
-  Nirvana: {
-    url: 'Nirvana',
-    title: '열반(涅槃)',
-    ko: '해탈',
-    hj: '解脫',
-    en: 'Nirvana',
-    sa: '',
-    pi: '',
-    akasha: 'nirvana',
-    icon: Icons.NaturePeople,
-    tooltip: '가입해지',
-    color: 'text-rose-900',
-    navKey: 'karma' as NavKeyType,
-    access: {
-      requiresAuth: true,
-      roles: ['User'],
-      roleMatchMode: 'any'
-    }
-
-  },
   DharmaChat: {
     url: 'DharmaChat',
     title: '반야담소',
@@ -521,18 +439,18 @@ export const Paths = {
     color: 'text-teal-600',
     tooltip: '흐르는 물처럼 막힘없는 대화 속에서 부처님의 지혜(반야)를 만나보세요.',
   },
-  AppleSyscall: {
-    url: 'AppleSyscall',
-    title: 'AppleSyscall',
-    ko: '어셈블리',
-    hj: '組合言語',
-    en: 'AppleSyscall',
-    sa: '',
-    pi: '',
-    navKey: '' as NavKeyType,
-    icon: Icons.NaturePeople,
-    tooltip: '어셈블리 시스템콜 사전',
-  },
 
 
+    Pitaka: {
+        url: 'Pitaka',
+        title: 'Pitaka',
+        ko: '',
+        hj: '',
+        en: 'Pitaka',
+        sa: '',
+        pi: '',
+        navKey: '' as NavKeyType,
+        icon: Icons.NaturePeople,
+        tooltip: '',
+    },
 } as const satisfies Record<string, IMenuItem>;

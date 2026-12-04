@@ -1,11 +1,11 @@
-import { inject, Injectable, Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { IResponse } from '@app/core/interfaces/api/i-response';
 import { AuthStore } from '@app/core/services/auth/auth.store';
 import { TokenStorage } from '@app/core/services/auth/token.storage';
 import { UserStore } from '@app/core/services/auth/user.store';
 import { BaseService } from '@app/core/services/base/base.service';
 import { Paths } from '@app/data/menu-data';
-import { catchError, finalize, firstValueFrom, of } from 'rxjs';
+import { catchError, firstValueFrom, of } from 'rxjs';
 
 @Service()
 export class SignOutService extends BaseService {
@@ -20,7 +20,6 @@ export class SignOutService extends BaseService {
           .pipe(catchError(() => of({} as IResponse)))
       );
     } catch (e) {
-      // TODO
       console.error(e);
     } finally {
       await this.clearAll({ reload: false }); // 일반 로그아웃은 부드럽게 라우팅 이동
