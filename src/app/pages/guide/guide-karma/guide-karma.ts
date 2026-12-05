@@ -30,19 +30,19 @@ import { createGuideConfig } from '@pages/guide/services/guide-karma.config';
   styleUrl: './guide-karma.scss',
 })
 export default class GuideKarma extends BaseFormDirective {
-  // [1. 상태 및 인프라 주입 필드]
-  title = Paths.Guide.ko;
-  color = Paths.Guide.color;
+
+  readonly title = Paths.Guide.ko;
+  readonly color = Paths.Guide.color;
 
   readonly service = inject(GuideService);
   private fbService = inject(GenericFormService);
   private command = inject(GuideCommand);
   readonly matcher = this.fbService.matcher;
 
-  // [2. 인풋 및 계산된 프로퍼티 (Signals)]
   readonly id = input<number, string | undefined>(undefined, {
     transform: (value) => (value ? Number(value) : 0),
   });
+
   readonly returnUrl = input<string | undefined>(undefined, {});
   readonly listUrl = computed(() => this.returnUrl() || Paths.Home.url);
 

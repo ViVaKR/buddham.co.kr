@@ -30,6 +30,7 @@ import { UserStore } from '@app/core/services/auth/user.store';
 export default class UserInfoKarma extends BaseFormDirective {
   readonly title = Paths.UserInfo.ko;
   readonly color = Paths.UserInfo.color;
+
   private service = inject(UserInfoService);
   private fbService = inject(GenericFormService);
   readonly matcher = this.fbService.matcher;

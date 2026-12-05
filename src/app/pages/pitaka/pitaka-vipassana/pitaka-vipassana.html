@@ -1,1 +1,67 @@
-<p>pitaka-vipassana works!</p>
+<body-layout>
+  <title-layout [title]="heading" [color]="color" />
+
+  <div content>
+    <article class="mx-auto w-full max-w-3xl px-4 py-8">
+      <a routerLink="/Pitaka/samsara" class="text-sm text-slate-400 hover:text-amber-700">← 경전 목록</a>
+
+      @if (title(); as s) {
+      <header class="mt-4 mb-6 text-center">
+        <h1 class="font-sutra text-slate-800">{{ s.title }}</h1>
+        @if (s.titleOriginal) {
+        <p class="mt-2 font-sanskrit italic text-slate-500">{{ s.titleOriginal }}</p>
+        }
+      </header>
+      } @else if (scripture.error()) {
+      <p class="mt-8 text-center text-slate-500">경전을 찾을 수 없습니다.</p>
+      }
+
+      <div class="flex flex-wrap justify-center gap-2 border-y border-amber-200/70 py-3">
+        @for (edition of editions(); track edition.id) {
+        <button type="button" [attr.aria-pressed]="isShown(edition)" (click)="toggle(edition)"
+                class="rounded-full border px-4 py-1 text-sm"
+                [class]="isShown(edition) ? 'border-amber-500 bg-amber-100 text-amber-900' : 'border-slate-300 text-slate-400'">
+          {{ edition.title }}
+        </button>
+        }
+      </div>
+
+      @for (row of rows(); track row.id) {
+      @if (row.heading) {
+      <h2 class="mt-10 mb-2 text-center font-sutra text-amber-800">{{ row.heading }}</h2>
+      }
+      <section class="flex flex-col gap-4 border-b border-slate-200 py-6">
+        @for (item of row.texts; track item.edition.id) {
+        <div>
+          <p class="whitespace-pre-line" [class]="textClass(item.edition.language)"
+             [attr.lang]="htmlLang(item.edition.language)">{{ item.text.content }}</p>
+          @if (item.text.isAiDraft) {
+          <span class="text-xs text-slate-400">AI 초역 · 검토 전</span>
+          }
+        </div>
+        }
+      </section>
+      }
+
+      <div class="py-6 text-center">
+        @if (loading()) {
+        <p class="text-slate-400">불러오는 중…</p>
+        } @else if (failed()) {
+        <button type="button" class="underline text-slate-500" (click)="load()">불러오지 못했습니다. 다시 시도</button>
+        } @else if (next()) {
+        <button type="button" class="btn-primary" (click)="load()">이어서 읽기</button>
+        } @else if (segments().length === 0) {
+        <p class="text-slate-400">아직 입력된 구절이 없습니다.</p>
+        }
+      </div>
+
+      <footer class="text-xs text-slate-400">
+        @for (e of editions(); track e.id) {
+        <p>
+          {{ e.title }}@if (e.contributor) { · {{ e.contributor }} }@if (e.source) { · {{ e.source }} }
+        </p>
+        }
+      </footer>
+    </article>
+  </div>
+</body-layout>

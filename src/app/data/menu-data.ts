@@ -96,7 +96,6 @@ export const Paths = {
     tooltip: '삼장 (Piṭaka)\n경(가르침)·율(계율)·론(논서)의 체계로 분류한\n부처님 말씀의 세 가지 거대한 지식 바구니',
     navKey: 'mandala' as NavKeyType,
   },
-
   /**
    * 4. 경전 (Sutra) — 정제된 개별 가르침
    * (통찰 반영: 성전(Canon)과의 중복을 피해 '개별 설법', '실로 꿰어낸 구체적 조항'임을 부각)
@@ -439,18 +438,23 @@ export const Paths = {
     color: 'text-teal-600',
     tooltip: '흐르는 물처럼 막힘없는 대화 속에서 부처님의 지혜(반야)를 만나보세요.',
   },
-
-
-    Pitaka: {
-        url: 'Pitaka',
-        title: 'Pitaka',
-        ko: '',
-        hj: '',
-        en: 'Pitaka',
-        sa: '',
-        pi: '',
-        navKey: '' as NavKeyType,
-        icon: Icons.NaturePeople,
-        tooltip: '',
-    },
+  Nirvana: {
+    url: 'Nirvana',
+    title: '열반(涅槃)',
+    ko: '해탈',
+    hj: '解脫',
+    en: 'Nirvana',
+    sa: '',
+    pi: '',
+    akasha: 'nirvana',
+    icon: Icons.NaturePeople,
+    tooltip: '가입해지',
+    color: 'text-rose-900',
+    navKey: 'karma' as NavKeyType,
+    access: {
+      requiresAuth: true,
+      roles: ['User'],
+      roleMatchMode: 'any'
+    }
+  },
 } as const satisfies Record<string, IMenuItem>;

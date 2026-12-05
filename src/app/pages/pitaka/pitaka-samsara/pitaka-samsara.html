@@ -1,1 +1,32 @@
-<p>pitaka-samsara works!</p>
+<body-layout>
+  <title-layout [title]="title" [color]="color" />
+  <div content>
+    <div class="mx-auto w-full max-w-3xl px-4 py-8">
+      @if (list.isLoading()) {
+      <p class="text-center text-slate-400">불러오는 중…</p>
+      } @else if (list.error()) {
+      <div class="text-center text-slate-500">
+        <p>경전 목록을 불러오지 못했습니다.</p>
+        <button type="button" class="mt-2 underline" (click)="list.reload()">다시 시도</button>
+      </div>
+      } @else if (list.hasValue()) {
+      <ul class="flex flex-col gap-3">
+        @for (item of list.value().content ?? []; track item.id) {
+        <li>
+          <a [routerLink]="['/Pitaka/vipassana', item.id]"
+             class="block rounded-lg border border-amber-200/70 bg-white px-6 py-5 hover:bg-amber-50">
+            <span class="text-xs text-amber-700">{{ baskets[item.basket] }}</span>
+            <span class="block font-sutra text-xl text-slate-800">{{ item.title }}</span>
+            @if (item.titleOriginal) {
+            <span class="block font-sanskrit text-sm italic text-slate-500">{{ item.titleOriginal }}</span>
+            }
+          </a>
+        </li>
+        } @empty {
+        <li class="text-center text-slate-400">아직 등록된 경전이 없습니다.</li>
+        }
+      </ul>
+      }
+    </div>
+  </div>
+</body-layout>
