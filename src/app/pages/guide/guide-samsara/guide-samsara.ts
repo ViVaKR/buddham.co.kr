@@ -20,7 +20,7 @@ import { GuideService } from '@app/pages/guide/services/guide.service';
 export default class GuideSamsara {
   title = Paths.Guide.ko;
   color = Paths.Guide.color;
-  readonly detailUrl = `${Paths.Guide.url}/karma`;
+  readonly detailUrl = `${Paths.Guide.url}/vipassana`;
   readonly service = inject(GuideService);
   readonly userStore = inject(UserStore);
   readonly selectedData = signal<IGuideView | null>(null);

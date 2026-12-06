@@ -1,5 +1,5 @@
 import { Validators } from '@angular/forms';
-import { DharmaGuideCategory } from '@enums/dharma-guide-category';
+import { GuideCategory } from '@enums/dharma-guide-category';
 import { IFormConfig } from '@interfaces/form/i-form.config';
 import { IGuidePayload } from '@interfaces/api/request/i-guide.request';
 
@@ -7,8 +7,8 @@ export function createGuideConfig(): IFormConfig<IGuidePayload> {
   return {
     fields: {
       id: { defaultValue: '', disabled: true },
-      dharmaGuideCategory: {
-        defaultValue: DharmaGuideCategory.None,
+      guideCategory: {
+        defaultValue: GuideCategory.None,
         validators: [Validators.required],
       },
       title: {

@@ -1,4 +1,36 @@
 <body-layout>
-  <title-layout [title]="title" [color]="color"/>
-  <div content></div>
+  <title-layout [title]="title" [color]="color" />
+  <div content>
+    {{ data() | json }}
+    @if(data(); as data ) {
+    <mat-card class="p-4 flex flex-col gap-2" appearance="outlined">
+
+      <mat-card-header>
+        <mat-card-title-group>
+          <div mat-card-avatar class="example-header-image"></div>
+          <mat-card-title>{{data.id}}. {{ data.title }}</mat-card-title>
+          <mat-card-subtitle>{{ data.guideCategory}}</mat-card-subtitle>
+        </mat-card-title-group>
+      </mat-card-header>
+
+      <!-- <img mat-card-image src="https://material.angular.dev/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu"> -->
+
+      <mat-card-content>
+        <pre>{{ data.content }}</pre>
+      </mat-card-content>
+
+      <mat-card-footer class="px-4 pt-4 flex justify-evenly gap-4">
+        <p>{{ data.userId }}</p>
+        <p>{{ data.createdAt | date}}</p>
+      </mat-card-footer>
+
+      <mat-card-actions>
+        <button matButton>편집</button>
+        <button matButton>목록</button>
+      </mat-card-actions>
+    </mat-card>
+    }
+
+
+  </div>
 </body-layout>

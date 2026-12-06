@@ -95,16 +95,20 @@ export const buildStandardRoutes = (
       },
       children: [
         { path: '', redirectTo: defaultPath, pathMatch: 'full' },
+        // Home
         {
           path: NavKey.Mandala,
           loadComponent: Lc(`${primary}-${NavKey.Mandala}`),
           data: data(getTitle(NavKey.Mandala), resolveRoles(NavKey.Mandala), NavKey.Mandala),
         },
+        // List
         {
           path: NavKey.Samsara,
           loadComponent: Lc(`${primary}-${NavKey.Samsara}`),
           data: data(getTitle(NavKey.Samsara), resolveRoles(NavKey.Samsara), NavKey.Samsara),
         },
+
+        // Form
         {
           path: NavKey.Karma,
           loadComponent: Lc(`${primary}-${NavKey.Karma}`),
@@ -114,6 +118,12 @@ export const buildStandardRoutes = (
           path: `${NavKey.Karma}/:id`,
           loadComponent: Lc(`${primary}-${NavKey.Karma}`),
           data: data(getTitle(NavKey.Edit), resolveRoles(NavKey.Karma), NavKey.Karma),
+        },
+        // Read
+        {
+          path: `${NavKey.Vipassana}`,
+          loadComponent: Lc(`${primary}-${NavKey.Vipassana}`),
+          data: data(getTitle(NavKey.Vipassana), resolveRoles(NavKey.Vipassana), NavKey.Vipassana),
         },
         {
           path: `${NavKey.Vipassana}/:id`,

@@ -5,10 +5,10 @@ import { firstValueFrom, Observable } from 'rxjs';
 
 @Injectable()
 export abstract class BaseGenericService<TView, TPayload> extends BaseService {
+
   protected abstract readonly controller: string;
-  protected get apiBase(): string {
-    return `${this.apiUrl}/${this.controller}`;
-  }
+
+  protected get apiBase(): string { return `${this.apiUrl}/${this.controller}`; }
 
   readonly mutatedTrigger = signal(0);
 
@@ -21,12 +21,14 @@ export abstract class BaseGenericService<TView, TPayload> extends BaseService {
   }
 
   /** [생성 / 수정] */
-  public async createOrUpdate<PCustom = TPayload>(payload: PCustom,
+  public async createOrUpdate<PCustom = TPayload>(
+    payload: PCustom,
     id?: number | string | null | undefined,
   ): Promise<IResponse> {
 
     const url = id ? `${this.apiBase}/Update` : `${this.apiBase}/Create`;
     this.isMutating.set(true);
+
     const minDelay = new Promise((resolve) => setTimeout(resolve, 500));
 
     try {

@@ -1,4 +1,4 @@
-export enum DharmaGuideCategory {
+export enum GuideCategory {
   Etiquette = 1, // 불교 예절
   BuddistSense = 2, // 불교 상식
   BuddhistTerm = 3, // 불교 용어

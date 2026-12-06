@@ -132,6 +132,20 @@ export const Paths = {
     tooltip: '사경 (Lekhana)\n손끝으로 한 자 한 자 온 마음을 다해\n부처님의 지혜를 내 마음에 새기는 삼매 수행',
     navKey: 'mandala' as NavKeyType,
   },
+  Guide: {
+    url: 'Guide',
+    title: 'Guide',
+    ko: '안내',
+    hj: '法指南',
+    en: 'Guide',
+    sa: 'Dharmadīpa',
+    pi: 'Dhammadīpa',
+    icon: Icons.NaturePeople,
+    color: 'text-sky-600',
+    tooltip: '법을 찾는 사람을 위한 길잡이',
+    navKey: 'mandala' as NavKeyType,
+  },
+
 
   SignUp: {
     url: 'SignUp',
@@ -189,6 +203,7 @@ export const Paths = {
     tooltip: '나의 계정 정보 및 관리',
     navKey: 'mandala' as NavKeyType,
   },
+
   AccountVipassana: {
     url: 'AccountVipassana',
     title: '도반(道伴)',
@@ -203,6 +218,18 @@ export const Paths = {
     tooltip: '나의 계정 정보 및 관리',
     navKey: 'vipassana' as NavKeyType,
   },
+  AccountRoleKarma: {
+    url: 'AccountRoleKarma',
+    title: '방편(方便) 관리',
+    ko: '역할 관리',
+    hj: '',
+    en: '',
+    sa: '',
+    pi: '',
+    icon: Icons.NaturePeople,
+    color: 'text-sky-600',
+    navKey: 'karma' as NavKeyType,
+  },
   AccountRole: {
     url: 'AccountRole',
     title: '방편(方便) 목록',
@@ -216,19 +243,6 @@ export const Paths = {
     tooltip: '역할 및 권한',
     navKey: 'karma' as NavKeyType,
   },
-  AccountRoleKarma: {
-    url: 'AccountRoleKarma',
-    title: '방편(方便) 관리',
-    ko: '역할 관리',
-    hj: '',
-    en: '',
-    sa: '',
-    pi: '',
-    icon: Icons.NaturePeople,
-    color: 'text-sky-600',
-    navKey: 'karma' as NavKeyType,
-  },
-
   SecuritySettings: {
     url: 'SecuritySettings',
     title: '보안설정',
@@ -316,19 +330,7 @@ export const Paths = {
     tooltip: '붓다의 복',
   },
   Error: { url: 'Error', title: '오류' },
-  Guide: {
-    url: 'Guide',
-    title: 'Guide',
-    ko: '안내',
-    hj: '法指南',
-    en: 'Guide',
-    sa: 'Dharmadīpa',
-    pi: 'Dhammadīpa',
-    icon: Icons.NaturePeople,
-    color: 'text-sky-600',
-    tooltip: '법을 찾는 사람을 위한 길잡이',
-    navKey: 'mandala' as NavKeyType,
-  },
+
 
   ForgotPassword: {
     url: 'ForgotPassword',

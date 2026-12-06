@@ -33,6 +33,7 @@ export default class AccountMandala {
 
   title = Paths.Account.title;
   color = Paths.Account.color;
+
   private readonly userStore = inject(UserStore);
   readonly fileService = inject(FileUploadService);
   readonly alert = inject(AlertService);
@@ -42,9 +43,7 @@ export default class AccountMandala {
   public readonly loading = signal(false);
 
   isShow = signal<boolean>(false);
-
   dailySutra = `모든 존재는 무상하다. 정진하여 해탈을 이루라. 諸行無常 — 제행무상, 시생멸법 (是生滅法)`;
-
   errorMessage = signal('');
   fileSize = signal({ formatedSize: '0 Bytes', size: 0 });
   selectedFile = signal<File | null>(null);

@@ -1,3 +1,4 @@
+// #region Imports
 import {
   Component, input, computed, inject,
   effect, viewChild, signal,
@@ -20,12 +21,15 @@ import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { FORM_TEMPLATES } from '@shared/constants/form.constants';
 import { GuideCommand } from '@pages/guide/services/guide-command';
 import { createGuideConfig } from '@pages/guide/services/guide-karma.config';
+// #endregion
 
 @Component({
   selector: 'guide-karma',
   imports: [BodyLayout,
-    TitleLayout, CommonModule,
-    ...MATERIAL_COMMON, LoadingErrorWrapper],
+    TitleLayout,
+    CommonModule,
+    ...MATERIAL_COMMON,
+    LoadingErrorWrapper],
   templateUrl: './guide-karma.html',
   styleUrl: './guide-karma.scss',
 })

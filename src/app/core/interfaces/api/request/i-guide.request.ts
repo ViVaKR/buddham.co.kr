@@ -1,8 +1,8 @@
 import { IReply } from '@app/core/interfaces/ui/i-reply';
-import { DharmaGuideCategory } from '@enums/dharma-guide-category';
+import { GuideCategory } from '@enums/dharma-guide-category';
 
 export interface IGuideBase {
-  dharmaGuideCategory: DharmaGuideCategory;
+  guideCategory: GuideCategory;
   title: string;
   content: string;
   rowVersion: number;

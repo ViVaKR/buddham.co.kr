@@ -28,7 +28,7 @@ import { MatTab, MatTabGroup, MatTabLabel } from "@angular/material/tabs";
 import { MatStepperModule } from "@angular/material/stepper";              // 모듈 유지
 
 // ── Cards / Lists ────────────────────────
-import { MatCard, MatCardContent, MatCardHeader, MatCardTitle, MatCardSubtitle, MatCardActions, MatCardImage } from "@angular/material/card";
+import { MatCard, MatCardContent, MatCardHeader, MatCardTitle, MatCardSubtitle, MatCardActions, MatCardImage, MatCardTitleGroup, MatCardFooter } from "@angular/material/card";
 import { MatListModule } from "@angular/material/list";                    // 모듈 유지 (복잡)
 import { MatAccordion, MatExpansionPanel, MatExpansionPanelDescription, MatExpansionPanelHeader, MatExpansionPanelTitle } from "@angular/material/expansion";
 import { MatTreeModule } from "@angular/material/tree";                    // 모듈 유지
@@ -115,6 +115,8 @@ export const MATERIAL_COMMON = [
     MatCardSubtitle,
     MatCardActions,
     MatCardImage,
+    MatCardFooter,
+    MatCardTitleGroup,
     MatListModule,            // SelectionList 등 복잡
     MatAccordion,
     MatExpansionPanel,

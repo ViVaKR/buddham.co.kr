@@ -1,5 +1,6 @@
+import { Q } from '@angular/cdk/keycodes';
 import { HttpParams } from '@angular/common/http';
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Injectable, Service, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RsCode } from '@app/core/enums/rs-code';
 import { ICursorPagedQuery } from '@app/core/interfaces/api/i-query';
@@ -9,6 +10,7 @@ import {
   catchError,
   debounceTime,
   distinctUntilChanged,
+  finalize,
   map,
   Observable,
   of,
@@ -17,7 +19,7 @@ import {
   tap,
 } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export abstract class BaseCursorPagedService<TView, TPayload> extends BaseGenericService<
   TView,
   TPayload
@@ -94,12 +96,17 @@ export abstract class BaseCursorPagedService<TView, TPayload> extends BaseGeneri
     toObservable(this.query)
       .pipe(
         debounceTime(300),
-        distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
-        tap(() => {
+        switchMap((q) => {
           this.isLoading.set(true);
+          this.error.set(null);
           this.loader.show();
+          return this._fetchList$(q).pipe(
+            finalize(() => {
+              this.isLoading.set(false);
+              this.loader.hide();
+            }),
+          );
         }),
-        switchMap((q) => this._fetchList$(q)),
         takeUntilDestroyed(),
       )
       .subscribe({
@@ -111,9 +118,7 @@ export abstract class BaseCursorPagedService<TView, TPayload> extends BaseGeneri
             content: append
               ? [...(prev.content ?? []), ...(res.content ?? [])]
               : (res.content ?? []),
-          }));
-          this.isLoading.set(false);
-          this.loader.hide();
+          }))
         },
       });
   }
@@ -124,8 +129,8 @@ export abstract class BaseCursorPagedService<TView, TPayload> extends BaseGeneri
   private _fetchList$(
     q: ICursorPagedQuery,
   ): Observable<{ res: ICursorResponse<TView>; append: boolean } | null> {
-    // cursor가 있으면 다음 페이지 append, 없으면 새 조회
-    const append = !!q.cursor;
+    // loadnextPage 의 '교체' 가 먹히게
+    const append = !!q.cursor && q.append !== false;
 
     let params = new HttpParams().set('cursor', q.cursor ?? '').set('size', String(q.size ?? 20));
 
@@ -137,13 +142,8 @@ export abstract class BaseCursorPagedService<TView, TPayload> extends BaseGeneri
       .get<ICursorResponse<TView>>(`${this.apiBase}/GetCursorPagedList`, { params })
       .pipe(
         map((res) => ({ res, append })),
-
-        // 여기서 에러를 가로채서 안전한 데이터(null) 로 치환해 던져야
-        // 메인 스트림이 영원히 영생함
         catchError((err) => {
           this.error.set(err);
-          this.isLoading.set(false);
-          this.loader.hide();
           return of(null);
         }),
       );
