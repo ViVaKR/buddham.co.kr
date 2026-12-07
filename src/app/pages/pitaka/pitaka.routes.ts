@@ -17,6 +17,9 @@ export default buildStandardRoutes(
       samsara: Roles.Public,
       karma: Roles.Editor,
       vipassana: Roles.Public
+    },
+    disabledOverrides: {
+      karma: true
     }
   }
 );

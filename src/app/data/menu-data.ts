@@ -132,6 +132,7 @@ export const Paths = {
     tooltip: '사경 (Lekhana)\n손끝으로 한 자 한 자 온 마음을 다해\n부처님의 지혜를 내 마음에 새기는 삼매 수행',
     navKey: 'mandala' as NavKeyType,
   },
+
   Guide: {
     url: 'Guide',
     title: 'Guide',

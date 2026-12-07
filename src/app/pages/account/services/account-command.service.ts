@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { BaseCommandService } from '@app/core/services/base/base-command.service';
@@ -11,30 +12,35 @@ export class AccountCommandService extends BaseCommandService {
   private readonly service = inject(AccountKarmaService);
   // private readonly service = inject(AccountService);
   public override async execute(form: FormGroup<FormControlsOf<IUserInfoPayload>>): Promise<boolean> {
-    if (this.loading() || form.invalid) {
+
+    if (this.loading()) return false;
+
+    if (form.invalid) {
       form.markAllAsTouched();
-      this.handleError('잠시 후 다시 진행하여 주세요', '이미 진행중이거나 잘못된 요청입니다.');
+      this.handleError('입력값을 확인해 주세요.', '입력 오류');
       return false;
     }
-    const rawValue = form.getRawValue();
-    const payload = rawValue as IUserInfoPayload;
+
+    const payload = form.getRawValue() as IUserInfoPayload;
     this.loading.set(true);
     this.loader.show();
+
     try {
-      // 💡 createOrUpdate 대신 AccountKarmaService의 updateUserInfo 직접 호출
+
       const res = await this.service.updateUserInfo(payload);
-      // const res = await this.service.createOrUpdate(payload, payload.id);
+
       if (res.isSuccess) {
         this.handleSuccess(res.message);
         return true;
       }
-      throw new Error(res.message || '회원정보 수정 실패')
+      // 200 이지만 isSuccess = false 인 경우만 여기서 알림
+      this.handleError(res.message || '회원정보 수정 실패')
+      return false;
     }
     catch (err: unknown) {
-      if (err instanceof Error) {
-        this.handleError(err.message);
-      } else {
-        this.handleSystemError(String(err));
+      // HTTP 오류는 인터셉터가 이미 알림을 띄웠으므로 여기서는 띄우지 않는다.
+      if (!(err instanceof HttpErrorResponse)) {
+        this.handleSystemError(err instanceof Error ? err.message : String(err));
       }
       return false;
     }

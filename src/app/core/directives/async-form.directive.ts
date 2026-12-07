@@ -21,9 +21,14 @@ export abstract class AsyncFormDirective<TData, TPayload> {
 
   protected async loadAndInit<T>(
     id: string | number | undefined,
-    fetcher: (id: string | number) => Promise<T>) {
+    fetcher: (id: string | number) => Promise<T>,
+  ): Promise<{ data: T | null; isEdit: boolean; failed: boolean }> {
     const isEdit = !!id;
-    const data = isEdit ? await fetcher(id!) : null;
-    return { data, isEdit };
+    try {
+      const data = isEdit ? await fetcher(id!) : null;
+      return { data, isEdit, failed: false };
+    } catch {
+      return { data: null, isEdit, failed: true }; // 알림은 인터셉터가 이미 띄움
+    }
   }
 }

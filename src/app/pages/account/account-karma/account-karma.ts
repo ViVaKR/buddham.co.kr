@@ -82,6 +82,7 @@ export default class AccountKarma extends AsyncFormDirective<
   readonly isAdmin = computed(() => this.userStore.isAdmin());
 
   readonly isEditMode = signal<boolean>(false);
+
   minRows = signal<number>(10);
   currentFont = signal('font-ibm');
   currentFontSize = signal<string>('16px');
@@ -186,7 +187,11 @@ export default class AccountKarma extends AsyncFormDirective<
   }
 
   async ngOnInit(): Promise<void> {
-    const { data, isEdit } = await this.loadAndInit<IDataResponse<IUserInfoView>>(this.id(), (id) => this.service.readById(id));
+    const { data, isEdit, failed } = await this.loadAndInit<IDataResponse<IUserInfoView>>(
+      this.id(), (id) => this.service.readById(id));
+
+    if (failed) { this.goList(); return; }
+
     this.isEditMode.set(isEdit);
     this.userPseudonym.set(data?.content?.pseudonym ?? '');
     const builtForm = this.fbService.build(this.buildConfig(data));
@@ -378,6 +383,7 @@ export default class AccountKarma extends AsyncFormDirective<
   goList() {
     this.navigator.replace(this.listUrl());
   }
+
   goMandala() {
     this.navigator.to([Paths.Account.url]);
   }

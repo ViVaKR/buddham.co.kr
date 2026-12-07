@@ -153,8 +153,11 @@ export default class AccountMandala {
     // this.userService.widraw('');
   }
 
+  // 편집
   goToVipassana(id: string) {
-    this.router.navigate([`${Paths.Account.url}/karma`, id]);
+    this.router.navigate([`${Paths.Account.url}/karma`, id], {
+      queryParams: { returnUrl: this.router.url },
+    });
   }
 
   ngOnDestroy() {

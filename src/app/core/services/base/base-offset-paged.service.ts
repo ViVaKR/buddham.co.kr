@@ -6,7 +6,7 @@ import { RsCode } from '@app/core/enums/rs-code';
 import { IOffsetPagedQuery } from '@app/core/interfaces/api/i-query';
 import { IOffsetResponse } from '@app/core/interfaces/api/i-response';
 import { BaseGenericService } from '@app/core/services/base/base-generic-service';
-import { catchError, combineLatest, debounceTime, distinctUntilChanged, forkJoin, map, Observable, of, switchMap, tap, timer } from 'rxjs';
+import { catchError, combineLatest, debounceTime, distinctUntilChanged, finalize, forkJoin, map, Observable, of, switchMap, tap, timer } from 'rxjs';
 
 @Injectable()
 export abstract class BaseOffsetPagedService<TView, TPayload>
@@ -76,32 +76,19 @@ export abstract class BaseOffsetPagedService<TView, TPayload>
 
     combineLatest([query$, trigger$]).pipe(
       debounceTime(500),
-      // distinctUntilChanged 족쇄는 query 객체 비교용으로 그대로 유지
-      // "직전 데이터와 완벽히 '똑같은 데이터'가 파이프라인에 또 흘러들어오면, 아래에 있는 무거운 작업(HTTP 서버 요청 등)을 실행하지 말고 과감히 씹어버려라!"
-      // distinctUntilChanged(([a], [b]) => JSON.stringify(a) === JSON.stringify(b)),
-
-      /*
-        distinctUntilChanged는 원래 "중복 요청을 막아 서버를 보호하자"는 아주 선한 철학을 가진 녀석이었지만, 우리가 '쿼리'만 비교 대상으로 묶어두는 바람에 "데이터가 변했다는 신호(Trigger)"를 인지하지 못하는 똥고집 경비원이 되었던 거였어. 비교 영역을 확장해 줌으로써 비로소 완벽한 리액티브 스트림이 완성된 거지!
-        철학적 배경까지 싹 이해하고 나니 이 RxJS라는 녀석들이 얼마나 정교하게 짜 맞춘 톱니바퀴인지
-      */
-
-      // 그래서 우리가 이 오만한 경비원에게 새로운 지침을 하달해 준 거야.
-      // "야 경비원! 너 앞으로는 쿼리 조건만 보지 말고, 뒤에 붙어있는 트리거 카운트(trigger)까지 같이 묶어서 검사해!"
-      distinctUntilChanged(
-        ([prevQuery, prevTrigger], [currQuery, currTrigger]) =>
-          JSON.stringify(prevQuery) === JSON.stringify(currQuery) && prevTrigger === currTrigger
-      ),
-      tap(() => {
+      switchMap(([q]) => {
         this.isLoading.set(true);
         this.loader.show();
+        return this._fetchList$(q).pipe(
+          finalize(() => {
+            this.isLoading.set(false);
+            this.loader.hide();
+          })
+        )
       }),
-      // 구조 분해 할당으로 오직 query(q) 값만 fetchList$에 배달!
-      switchMap(([q]) => this._fetchList$(q)),
       takeUntilDestroyed()
     ).subscribe(res => {
       if (res) this.state.set(res);
-      this.isLoading.set(false);
-      this.loader.hide();
     });
   }
 
@@ -212,3 +199,14 @@ export abstract class BaseOffsetPagedService<TView, TPayload>
     this.reload();
   }
 }
+// distinctUntilChanged 족쇄는 query 객체 비교용으로 그대로 유지
+// "직전 데이터와 완벽히 '똑같은 데이터'가 파이프라인에 또 흘러들어오면, 아래에 있는 무거운 작업(HTTP 서버 요청 등)을 실행하지 말고 과감히 씹어버려라!"
+// distinctUntilChanged(([a], [b]) => JSON.stringify(a) === JSON.stringify(b)),
+
+/*
+  distinctUntilChanged는 원래 "중복 요청을 막아 서버를 보호하자"는 아주 선한 철학을 가진 녀석이었지만, 우리가 '쿼리'만 비교 대상으로 묶어두는 바람에 "데이터가 변했다는 신호(Trigger)"를 인지하지 못하는 똥고집 경비원이 되었던 거였어. 비교 영역을 확장해 줌으로써 비로소 완벽한 리액티브 스트림이 완성된 거지!
+  철학적 배경까지 싹 이해하고 나니 이 RxJS라는 녀석들이 얼마나 정교하게 짜 맞춘 톱니바퀴인지
+*/
+
+// 그래서 우리가 이 오만한 경비원에게 새로운 지침을 하달해 준 거야.
+// "야 경비원! 너 앞으로는 쿼리 조건만 보지 말고, 뒤에 붙어있는 트리거 카운트(trigger)까지 같이 묶어서 검사해!"
