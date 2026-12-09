@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
-import { TitleLayout } from '@app/layout/title-layout/title-layout';
-import { BodyLayout } from '@app/layout/body-layout/body-layout';
 import { Paths } from '@app/data/menu-data';
+import PitakaSamsara from '../pitaka-samsara/pitaka-samsara';
 @Component({
   imports: [
-    TitleLayout,
-    BodyLayout
+    PitakaSamsara
   ],
   selector: 'pitaka-mandala',
   styleUrl: './pitaka-mandala.scss',

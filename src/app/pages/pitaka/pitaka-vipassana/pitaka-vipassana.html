@@ -4,7 +4,9 @@
   <div content>
     <article class="mx-auto w-full max-w-3xl px-4 py-8">
       <a routerLink="/Pitaka/samsara" class="text-sm text-slate-400 hover:text-amber-700">← 경전 목록</a>
+      @if (canEdit()) {
       <a [routerLink]="['/Pitaka/karma', id()]" class="ml-4 text-sm text-slate-400 hover:text-amber-700">편찬</a>
+      }
 
       @if (title(); as s) {
       <header class="mt-4 mb-6 text-center">
@@ -64,5 +66,9 @@
         }
       </footer>
     </article>
+
+
+
+
   </div>
 </body-layout>

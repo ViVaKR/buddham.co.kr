@@ -60,7 +60,7 @@ TYPES=("$HOME_NAME" "$LIST_NAME" "$FORM_NAME" "$DETAIL_NAME")
 for type in "${TYPES[@]}"; do
   # 친구의 Angular 환경 규칙: *.component.ts 대신 *.ts 로 생성됨을 확인!
   TARGET_COMP_FILE="$SRC_BASE/${DOMAIN}-${type}/${DOMAIN}-${type}.ts"
-  
+
   if [ -f "$TARGET_COMP_FILE" ]; then
     # 맥용 sed 문법으로 정확히 해당 .ts 파일의 'export class'만 'export default class'로 변경
     sed -i '' 's/export class/export default class/g' "$TARGET_COMP_FILE"
@@ -84,8 +84,8 @@ TARGET_COMP_FILE_ROOT="$SRC_BASE/${DOMAIN}/${DOMAIN}.ts"
 # ── 6. 공용 서비스
 echo "\n📦 6. 공용 서비스"
 ng g service $BASE/services/${DOMAIN}-${FORM_NAME}.service
-ng g service $BASE/services/${DOMAIN}.command
-ng g service $BASE/services/${DOMAIN}.config
+ng g service $BASE/services/${DOMAIN}.command.service
+ng g service $BASE/services/${DOMAIN}-form.config
 
 # ── 7. routes 파일 생성
 echo "\n📦 7. routes 파일 생성"
@@ -144,7 +144,7 @@ import { BaseService } from '@app/core/services/base/base.service';
 export class ${DOMAIN_PASCAL}Service extends BaseService {
 
   // ── READ ─────────────────────────────────
-  list = httpResource<I${DOMAIN_PASCAL}View[]>( () => \`\${this.apiUrl}\`);
+  // list = httpResource<I${DOMAIN_PASCAL}View[]>( () => \`\${this.apiUrl}\`);
 
   // ── CREATE / UPDATE ──────────────────────
   async upsert(payload: I${DOMAIN_PASCAL}Payload, id?: number): Promise<IResponse> {
@@ -184,6 +184,7 @@ echo "   ├── services/"
 echo "   │   └── ${DOMAIN}.service.ts"
 echo "   │   └── ${DOMAIN}-${FORM_NAME}.service.ts"
 echo "   │   └── ${DOMAIN}-command.service.ts"
+echo "   │   └── ${DOMAIN}-form.config.ts"
 echo "   └── ${DOMAIN}.routes.ts"
 echo ""
 echo "🙏 부처님의 가호 아래 코드를 채워넣으십시오! 성불하십시오! 🪷"

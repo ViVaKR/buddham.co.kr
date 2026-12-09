@@ -1,9 +1,6 @@
-//  경전, 계율, 논장
-export type Basket = 'sutta' | 'vinaya' | 'abhidhamma'; // (삼장) 경, 율, 론
+export type Basket = 'sutta' | 'vinaya' | 'abhidhamma';
 export type EditionKind = 'source' | 'classicalTranslation' | 'modernTranslation';
 
-// 경전 (금강반야바라밀경(경장))
-// 책 한권, 제목, 원제, 바구니, 출처 표기를 가짐
 export interface IScripture {
   id: number;
   basket: Basket;
@@ -13,9 +10,6 @@ export interface IScripture {
   createdAt: string;
 }
 
-// 품, 분 (법회인유분)
-// 목차 한 칸. 구절을 묶는 제목이고, sortOrder 로 순서를 정함
-// 상위 품(parentId) 과 종류(kind) 포함
 export interface ISection {
   id: number;
   parentId: number | null;
@@ -24,11 +18,6 @@ export interface ISection {
   sortOrder: number;
 }
 
-// 판본 (범어 / 한역 / 한글)
-// 같은 경전의 한 가지 버전.
-// 언어, 번역자, 출처, 라이선스를 가지고
-// EditionKind 로 출처/고전번역/현대번역을 구분 함
-// baseEditionId 는 "무엇을 번역한 것인지" 를 가르킴
 export interface IEdition {
   id: number;
   language: string;
@@ -40,18 +29,11 @@ export interface IEdition {
   baseEditionId?: number | null;
 }
 
-// 개요 : 목차 묶음 응답 (품1개 + 판본 3개)
-// 그 경전의 품 목록과 판본 목록을 한 번에 표현
-// 구절은 많아서 따로 받음
 export interface IOutline {
   sections: ISection[];
   editions: IEdition[];
 }
 
-// 글 (1번 구절의 한글 문장)
-// 어떤 구절의 한 판본 글
-// 본문, AI 초역 여부 (isAiDraft)
-// revision (수정횟수, 충돌 감지용)을 가짐
 export interface IText {
   id: number;
   editionId: number;
@@ -60,10 +42,6 @@ export interface IText {
   revision: number;
 }
 
-// 구절 (1번 구절)
-// 판본과 무관한 자리 하나
-// 범어, 한역, 한글 문장은 같은 구절의 서로 다른 글
-// 이 설계의 핵심 (정렬 단위) 이고 sortOrder 로 위리를 정함
 export interface ISegment {
   id: number;
   scriptureId: number;
@@ -72,9 +50,6 @@ export interface ISegment {
   texts: IText[];
 }
 
-// 구절 쪽 (30구정씩)
-// 구절을 나눠 받는 한 쪽
-// 항목들 (items)과 다음 쪽 위치 (nextSortOrder, nextId)가 들어 있음
 export interface ISegmentPage {
   items: ISegment[];
   nextSortOrder: number | null;
@@ -101,7 +76,7 @@ export interface ITextRequest {
 
 export interface ISegmentRequest {
   sectionId: number | null;
-  /** 새 구절을 넣을 위히(이 구절 뒤). 수정할 때는 무시됨  */
+  /** 새 구절을 넣을 위치(이 구절 뒤). 수정할 때는 무시된다 */
   afterSegmentId: number | null;
   texts: ITextRequest[];
 }
@@ -129,3 +104,64 @@ export interface IBulkResult {
   count: number;
   segmentIds: number[];
 }
+
+// ── 경전·판본 등록/수정 ──────────────────────────────────────
+/** 폼이 들고 있는 값 (빈 칸은 '' 로 둔다. 서버에 보낼 때 null 로 바꾼다) */
+export interface IScriptureForm {
+  basket: Basket;
+  title: string;
+  titleOriginal: string;
+  attribution: string;
+}
+
+export interface IScriptureRequest {
+  basket: Basket;
+  title: string;
+  titleOriginal: string | null;
+  attribution: string | null;
+}
+
+export interface IEditionForm {
+  title: string;
+  language: string;
+  kind: EditionKind;
+  contributor: string;
+  source: string;
+  license: string;
+  baseEditionId: number | null;
+}
+
+export interface IEditionRequest {
+  language: string;
+  kind: EditionKind;
+  title: string;
+  contributor: string | null;
+  source: string | null;
+  license: string | null;
+  baseEditionId: number | null;
+}
+
+export const BASKET_OPTIONS: { value: Basket; label: string }[] = [
+  { value: 'sutta', label: '경장 (Sutta)' },
+  { value: 'vinaya', label: '율장 (Vinaya)' },
+  { value: 'abhidhamma', label: '논장 (Abhidhamma)' },
+];
+
+export const EDITION_KIND_OPTIONS: { value: EditionKind; label: string }[] = [
+  { value: 'source', label: '원전 (출처)' },
+  { value: 'classicalTranslation', label: '고전 번역 (한역 등)' },
+  { value: 'modernTranslation', label: '현대 번역' },
+];
+
+/** 판본 언어 후보 (BCP 47). 목록에 없으면 직접 입력한다 */
+export const LANGUAGE_PRESETS: { code: string; label: string }[] = [
+  { code: 'sa-Latn', label: '범어 (로마자)' },
+  { code: 'sa-Deva', label: '범어 (데바나가리)' },
+  { code: 'pi-Latn', label: '빠알리 (로마자)' },
+  { code: 'lzh', label: '한문 (고전)' },
+  { code: 'ko', label: '한국어' },
+  { code: 'en', label: '영어' },
+  { code: 'bo', label: '티베트어' },
+  { code: 'ja', label: '일본어' },
+  { code: 'zh-Hant', label: '중국어 (번체)' },
+];

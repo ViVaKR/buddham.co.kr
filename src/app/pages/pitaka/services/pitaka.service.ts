@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
-import { IBulkCreateRequest, IBulkFillRequest, IBulkResult, ISectionRequest, ISegment, ISegmentPage, ISegmentRequest } from '../interfaces/i-pitaka';
+import { IBulkCreateRequest, IBulkFillRequest, IBulkResult, IEditionRequest, IScriptureRequest, ISectionRequest, ISegment, ISegmentPage, ISegmentRequest } from '../interfaces/i-pitaka';
 import { IDataResponse, IResponse } from '@app/core/interfaces/api/i-response';
 import { environment } from '@env/environment';
 import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor';
@@ -8,10 +8,12 @@ import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor'
 export class PitakaService {
 
   private readonly http = inject(HttpClient);
+
   readonly url = `${environment.api.main}/Pitaka`;
 
   /** 편찬실은 오류를 화면 안에서 직접 보여 주므로 인터셉터의 팝업을 끈다 */
   private readonly quiet = { context: new HttpContext().set(SKIP_ERROR_POPUP, true) }
+
   // ── LIST ─────────────────────────────────
   getSegments(scriptureId: number, after?: ISegmentPage) {
     let params = new HttpParams().set('take', 30);
@@ -49,6 +51,28 @@ export class PitakaService {
     return this.http.put<IDataResponse<IBulkResult>>(`${this.url}/${scriptureId}/Segments/Fill`, body, this.quiet);
   }
 
+  // ── 경전·판본 (폼 명령에서 쓴다: 오류 알림은 인터셉터에 맡긴다) ──
+  /** 응답 content 는 새 경전의 id (또는 id 를 가진 객체) */
+  createScripture(body: IScriptureRequest) {
+    return this.http.post<IDataResponse<number | { id: number }>>(`${this.url}/Create`, body);
+  }
+
+  updateScripture(id: number, body: IScriptureRequest) {
+    return this.http.put<IResponse>(`${this.url}/Update/${id}`, body);
+  }
+
+  createEdition(scriptureId: number, body: IEditionRequest) {
+    return this.http.post<IResponse>(`${this.url}/${scriptureId}/Edition`, body);
+  }
+
+  updateEdition(scriptureId: number, id: number, body: IEditionRequest) {
+    return this.http.put<IResponse>(`${this.url}/${scriptureId}/Edition/${id}`, body);
+  }
+
+  /** 글이나 번역본이 있으면 409. 메시지를 화면 안에서 보여 주려고 팝업을 끈다 */
+  deleteEditiion(id: number) {
+    return this.http.delete<IResponse>(`${this.url}/Edition/${id}`, this.quiet);
+  }
   createSection(scriptureId: number, body: ISectionRequest) {
     return this.http.post<IResponse>(`${this.url}/${scriptureId}/Section`, body, this.quiet);
   }
