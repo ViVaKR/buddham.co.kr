@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
-import { ISectionRequest, ISegment, ISegmentPage, ISegmentRequest } from '../interfaces/i-pitaka';
+import { IBulkCreateRequest, IBulkFillRequest, IBulkResult, ISectionRequest, ISegment, ISegmentPage, ISegmentRequest } from '../interfaces/i-pitaka';
 import { IDataResponse, IResponse } from '@app/core/interfaces/api/i-response';
 import { environment } from '@env/environment';
 import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor';
@@ -37,6 +37,16 @@ export class PitakaService {
 
   deleteSegment(id: number) {
     return this.http.delete<IResponse>(`${this.url}/Segment/${id}`, this.quiet);
+  }
+
+  /** 모양 A: 한 판본의 줄들로 새 구절 여러 개를 만든다 */
+  bulkCreate(scriptureId: number, body: IBulkCreateRequest) {
+    return this.http.post<IDataResponse<IBulkResult>>(`${this.url}/${scriptureId}/Segments/Bulk`, body, this.quiet);
+  }
+
+  /** 모양 B: 이 판본의 글이 없는 구절을 순서대로 채운다 */
+  bulkFill(scriptureId: number, body: IBulkFillRequest) {
+    return this.http.put<IDataResponse<IBulkResult>>(`${this.url}/${scriptureId}/Segments/Fill`, body, this.quiet);
   }
 
   createSection(scriptureId: number, body: ISectionRequest) {

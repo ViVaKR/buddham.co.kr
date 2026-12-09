@@ -34,6 +34,11 @@
           + 구절 추가 {{ base() ? '(이 구절 뒤)' : '(맨 끝)' }}
         </button>
 
+        <button type="button" (click)="openPaste()" [disabled]="busy() || editions().length === 0"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+          ⇩ 붙여넣어 여러 구절 입력
+        </button>
+
         <form class="flex gap-2" (submit)="$event.preventDefault(); addSection()">
           <input type="text" name="section" placeholder="새 품 이름"
                  class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
@@ -47,28 +52,40 @@
 
       <!-- 오른쪽: 입력 -->
       <section class="rounded-xl border border-slate-200 bg-white/60 p-4">
-        @if (mode() === 'none') {
+
+        @if(pasting()) {
+        <pitaka-paste
+                      [scriptureId]="id()" [editions]="editions()" [sections]="sections()" [segments]="segments()"
+                      (done)="onPasted($event)" (closed)="pasting.set(false)" />
+        } @else if (mode() === 'none') {
+        @if (message(); as m) {
+        <div class="mb-3 rounded-lg px-3 py-2 text-sm"
+             [class]="m.kind === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'">{{ m.text }}</div>
+        }
         <p class="py-16 text-center text-slate-400">왼쪽에서 구절을 고르거나 새 구절을 추가하세요.</p>
         } @else {
-        <div class="mb-4 flex flex-wrap items-center gap-3">
-          <span class="text-sm text-slate-500">{{ mode() === 'new' ? '새 구절' : '구절 #' + base()?.id }}</span>
-          <label class="flex items-center gap-2 text-sm text-slate-600">
-            품
-            <select class="rounded-lg border border-slate-300 px-2 py-1" (change)="onSection($event)">
-              <option value="" [selected]="sectionId() === null">(품 없음)</option>
-              @for (s of sections(); track s.id) {
-              <option [value]="s.id" [selected]="s.id === sectionId()">{{ s.title }}</option>
+        <div class="mb-4 flex flex-wrap flex-col items-start gap-2">
+          <mat-form-field appearance="outline">
+            <mat-label>
+              <span class="text-sm text-slate-500">
+                {{ mode() === 'new' ? '새 구절' : '구절 #' + base()?.id }}
+              </span>
+              품
+            </mat-label>
+            <mat-select [value]="sectionId()">
+              @for (section of sections(); track section.id) {
+              <mat-option [value]="section.id">
+                {{ section.title }}
+              </mat-option>
               }
-            </select>
-          </label>
+            </mat-select>
+          </mat-form-field>
           @if (dirty()) { <span class="text-xs text-amber-700">● 저장 전</span> }
         </div>
 
         @for (e of editions(); track e.id) {
-        <div class="mb-5">
-          <div class="mb-1 flex items-center justify-between">
-            <label class="text-sm text-slate-600" [attr.for]="'ed-' + e.id">{{ e.title }} <span
-                    class="text-xs text-slate-400">({{ e.language }})</span></label>
+        <div class="mb-5 w-full">
+          <div class="mb-1 flex items-center justify-end">
             @if (e.kind !== 'source') {
             <label class="flex items-center gap-1 text-xs text-slate-500">
               <input type="checkbox" [checked]="draft(e.id).isAiDraft" (change)="onAiChange(e.id, $event)" />
@@ -76,12 +93,20 @@
             </label>
             }
           </div>
-          <textarea [id]="'ed-' + e.id" spellcheck="false" autocomplete="off"
-                    class="field-sizing-content min-h-24 w-full rounded-lg border border-slate-300 bg-white p-3"
-                    [class]="textClass(e.language)" [attr.lang]="htmlLang(e.language)"
-                    [value]="draft(e.id).content" (input)="onInput(e.id, $event)"
-                    (keydown.control.enter)="$event.preventDefault(); save(true)"
-                    (keydown.meta.enter)="$event.preventDefault(); save(true)"></textarea>
+
+          <mat-form-field class="w-full">
+            <mat-label>{{ e.title }}
+              <span class="text-slate-400">({{ e.language }}) </span>
+            </mat-label>
+            <textarea matInput spellcheck="false" autocomplete="off"
+                      class="w-full"
+                      cdkTextareaAutosize
+                      cdkAutosizeMinRows="3"
+                      [class]="textClass(e.language)" [attr.lang]="htmlLang(e.language)"
+                      [value]="draft(e.id).content" (input)="onInput(e.id, $event)"
+                      (keydown.control.enter)="$event.preventDefault(); save(true)"
+                      (keydown.meta.enter)="$event.preventDefault(); save(true)"></textarea>
+          </mat-form-field>
         </div>
         }
 
@@ -109,6 +134,7 @@
         </div>
         }
       </section>
+
     </div>
   </div>
 </body-layout>

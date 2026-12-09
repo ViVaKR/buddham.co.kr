@@ -106,16 +106,26 @@ export interface ISegmentRequest {
   texts: ITextRequest[];
 }
 
-// --- old version --------------------------------------------------
-export interface IPitakaBase {
-  // TODO: 필드를 채워넣으십시오! 🙏
+// ── 붙여넣기(여러 구절 한꺼번에) ─────────────────────────────
+/** 모양 A: 줄 하나 = 새 구절 하나 */
+export interface IBulkCreateRequest {
+  editionId: number;
+  sectionId: number | null;
+  /** 이 구절 뒤에 끼워 넣는다. null 이면 맨 끝 */
+  afterSegmentId: number | null;
+  isAiDraft: boolean;
+  lines: string[];
 }
 
-export interface IPitakaView extends IPitakaBase {
-  id: number;
-  // TODO: 필드를 채워넣으십시오! 🙏
+/** 모양 B: 이 판본의 글이 없는 구절을 순서대로 채운다 */
+export interface IBulkFillRequest {
+  editionId: number;
+  sectionId: number | null;
+  isAiDraft: boolean;
+  lines: string[];
 }
-export interface IPitakaPayload extends IPitakaBase {
-  id?: number;
-  // TODO: 필드를 채워넣으십시오! 🙏
+
+export interface IBulkResult {
+  count: number;
+  segmentIds: number[];
 }

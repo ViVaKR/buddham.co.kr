@@ -1,4 +1,7 @@
-import { Component, computed, effect, HostListener, inject, input, numberAttribute, signal, untracked } from '@angular/core';
+import {
+  Component, computed, effect, HostListener,
+  inject, input, numberAttribute, signal, untracked
+} from '@angular/core';
 import { TitleLayout } from '@app/layout/title-layout/title-layout';
 import { BodyLayout } from '@app/layout/body-layout/body-layout';
 import { Paths } from '@app/data/menu-data';
@@ -12,12 +15,17 @@ import { IEdition, IOutline, IScripture, ISegment, ISegmentPage, ITextRequest } 
 import { IDraft } from '@app/pages/pitaka/interfaces/i-draft';
 import { htmlLang, textClass } from '@app/pages/pitaka/pitaka-text';
 import { firstValueFrom } from 'rxjs';
+import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
+import { PasteMode, PitakaPaste } from '@app/pages/pitaka/pitaka-paste/pitaka-paste';
 
 @Component({
   imports: [
     RouterLink,
     TitleLayout,
-    BodyLayout],
+    BodyLayout,
+    PitakaPaste,
+    ...MATERIAL_COMMON
+  ],
   selector: 'pitaka-karma',
   styleUrl: './pitaka-karma.scss',
   templateUrl: './pitaka-karma.html',
@@ -73,6 +81,9 @@ export default class PitakaKarma {
   readonly busy = signal(false);
   readonly message = signal<IMessage | null>(null);
 
+  /** 붙여넣기 패널이 열려 있으면 오른쪽 편집 영역 대신 보인다 */
+  readonly pasting = signal(false);
+
   /** 서버에 보낼 변경분 */
   readonly changes = computed<ITextRequest[]>(() => {
     const base = this.base();
@@ -118,7 +129,7 @@ export default class PitakaKarma {
   draft(editionId: number): IDraft {
     return this.drafts()[editionId] ?? { content: '', isAiDraft: false };
   }
-  // htmlLang = htmlLang
+
   htmlLang = htmlLang;
   textClass = textClass;
 
@@ -323,6 +334,28 @@ export default class PitakaKarma {
     }
   }
 
+  // ── 붙여넣기 ──────────────────────────────────────────
+  async openPaste(): Promise<void> {
+    if (this.busy() || !(await this.canLeave())) return;
+    this.mode.set('none');
+    this.base.set(null);
+    this.drafts.set({});
+    this.message.set(null);
+    this.pasting.set(true);
+  }
+
+  /** 저장이 끝나면 패널을 닫고 목록을 서버 최신본으로 다시 읽는다 */
+  async onPasted(result: { mode: PasteMode; count: number }): Promise<void> {
+    this.pasting.set(false);
+    await this.loadAll();
+    this.message.set({
+      kind: 'ok',
+      text: result.mode === 'create'
+        ? `새 구절 ${result.count}개를 만들었습니다.`
+        : `구절 ${result.count}개를 채웠습니다.`,
+    });
+  }
+
   // ── 품 추가 ───────────────────────────────────────────
   readonly newSection = signal('');
 
@@ -330,10 +363,8 @@ export default class PitakaKarma {
     const title = this.newSection().trim();
     if (!title || this.busy()) return;
     this.busy.set(true);
-
     try {
       const sortOrder = Math.max(0, ...this.sections().map((s) => s.sortOrder)) + 1_000;
-
       await firstValueFrom(this.service.createSection(this.id(), {
         parentId: null,
         kind: 'division',
