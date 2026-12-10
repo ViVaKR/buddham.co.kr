@@ -87,3 +87,6 @@ catch {
     Write-Step "❌ $($_.Exception.Message)" Red
     exit 1
 }
+
+# 롤백
+# ln -sfn /var/www/buddham/releases/<이전폴더> /var/www/buddham/current

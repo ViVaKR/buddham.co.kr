@@ -5,23 +5,16 @@ import { IDataResponse } from '@app/core/interfaces/api/i-response';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 import { httpResource } from '@angular/common/http';
 import { IEdition, IOutline, IScripture, ISegment, ISegmentPage } from '@app/pages/pitaka/interfaces/i-pitaka';
-import { Paths } from '@app/data/menu-data';
-import { BodyLayout } from '@app/layout/body-layout/body-layout';
-import { TitleLayout } from '@app/layout/title-layout/title-layout';
 import { UserStore } from '@app/core/services/auth/user.store';
 import { EDITOR_ROLES } from '@app/pages/pitaka/pitaka-roles';
+
 @Component({
-  imports: [
-    RouterLink,
-    BodyLayout,
-    TitleLayout
-  ],
+  imports: [RouterLink],
   selector: 'pitaka-vipassana',
   styleUrl: './pitaka-vipassana.scss',
   templateUrl: './pitaka-vipassana.html',
 })
 export default class PitakaVipassana {
-
   private readonly service = inject(PitakaService);
   private readonly userStore = inject(UserStore);
 
@@ -103,6 +96,7 @@ export default class PitakaVipassana {
       if (ticket === this.request) this.loading.set(false);
     }
   }
+
   isShown(edition: IEdition): boolean {
     return !this.hidden().has(edition.id);
   }

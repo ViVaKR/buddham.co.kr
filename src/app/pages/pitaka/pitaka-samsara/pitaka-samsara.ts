@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
 import { UserStore } from '@app/core/services/auth/user.store';
 import { EDITOR_ROLES } from '@app/pages/pitaka/pitaka-roles';
 @Component({
-  imports: [TitleLayout, BodyLayout, RouterLink],
+  imports: [RouterLink],
   selector: 'pitaka-samsara',
   styleUrl: './pitaka-samsara.scss',
   templateUrl: './pitaka-samsara.html',
