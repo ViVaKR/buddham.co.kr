@@ -1,7 +1,11 @@
-import { Service } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { IFormConfig } from '@app/core/interfaces/form/i-form.config';
-import { IEdition, IEditionForm, IScripture, IScriptureForm } from '@app/pages/pitaka/interfaces/i-pitaka';
+import {
+  IEdition,
+  IEditionForm,
+  IScripture,
+  IScriptureForm
+} from '@app/pages/pitaka/interfaces/i-pitaka';
 
 /** 서버·DB 와 같은 한도 (PitakaConfigurations) */
 export const LIMITS = {

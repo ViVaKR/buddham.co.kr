@@ -14,15 +14,11 @@ const orNull = (value: string): string | null => (value.trim() === '' ? null : v
  * 경전 등록·수정. 성공하면 경전 id, 실패하면 null.
  * HTTP 오류는 인터셉터가 이미 알렸으므로 여기서는 다시 알리지 않는다.
  */
-
 @Service()
 export class ScriptureCommandService extends BaseCommandService<IScriptureForm> {
 
   private readonly service = inject(PitakaService);
 
-
-  // public override async execute(form: FormGroup<FormControlsOf<IScriptureForm>>, id?: number)
-  //   : Promise<number | null> {
   public override async execute(form: FormGroup<FormControlsOf<IScriptureForm>>, id?: number): Promise<number | null> {
     if (this.loading()) return null;
 

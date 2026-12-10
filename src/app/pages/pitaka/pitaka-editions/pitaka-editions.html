@@ -1,0 +1,58 @@
+<div class="flex flex-col gap-4">
+
+  <div class="flex items-center justify-between">
+    <h2 class="font-sutra text-lg text-slate-800">판본 관리</h2>
+    <button type="button" (click)="closed.emit()" class="text-sm text-slate-500 hover:text-slate-800">닫기 ✕</button>
+  </div>
+
+  @if (editing() === null) {
+
+  @if (message(); as m) {
+  <div class="rounded-lg px-3 py-2 text-sm"
+       [class]="m.kind === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'">{{ m.text }}</div>
+  }
+
+  <ul class="flex flex-col gap-2">
+    @for (e of editions(); track e.id) {
+    <li class="flex flex-wrap items-start gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+      <div class="min-w-0 flex-1">
+        <p class="text-slate-800">{{ e.title }}
+          <span class="text-xs text-slate-400">({{ e.language }})</span>
+        </p>
+        <p class="text-xs text-slate-500">
+          {{ kindLabel(e.kind) }}
+          @if (baseTitle(e); as base) { · 저본: {{ base }} }
+          @if (e.contributor) { · {{ e.contributor }} }
+        </p>
+        @if (e.source || e.license) {
+        <p class="text-xs text-slate-400">{{ e.source }}@if (e.source && e.license) { · }{{ e.license }}</p>
+        }
+      </div>
+      <div class="flex gap-1">
+        <button type="button" (click)="editing.set(e)" [disabled]="busy()"
+                class="rounded-lg border border-slate-300 px-3 py-1 text-sm hover:bg-slate-50 disabled:opacity-40">수정</button>
+        <button type="button" (click)="remove(e)" [disabled]="busy()"
+                class="rounded-lg px-3 py-1 text-sm text-red-700 hover:bg-red-50 disabled:opacity-40">삭제</button>
+      </div>
+    </li>
+    } @empty {
+    <li class="py-6 text-center text-slate-400">
+      아직 판본이 없습니다. 원문이 되는 판본부터 추가하세요.
+    </li>
+    }
+  </ul>
+
+  <div>
+    <button type="button" (click)="editing.set('new')" [disabled]="busy()"
+            class="rounded-lg border border-amber-500 px-4 py-2 text-sm text-amber-900 hover:bg-amber-50 disabled:opacity-40">
+      + 판본 추가
+    </button>
+  </div>
+
+  } @else {
+
+  <h3 class="text-sm text-slate-600">{{ formEdition() ? '판본 수정' : '판본 추가' }}</h3>
+  <pitaka-edition-form [scriptureId]="scriptureId()" [edition]="formEdition()" [editions]="editions()"
+                       (saved)="onSaved()" (closed)="editing.set(null)" />
+  }
+</div>

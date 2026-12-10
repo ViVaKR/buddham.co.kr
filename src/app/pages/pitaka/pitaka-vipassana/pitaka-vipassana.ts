@@ -22,9 +22,6 @@ import { EDITOR_ROLES } from '@app/pages/pitaka/pitaka-roles';
 })
 export default class PitakaVipassana {
 
-  readonly heading = Paths.Pitaka.ko;
-  readonly color = Paths.Pitaka.color;
-
   private readonly service = inject(PitakaService);
   private readonly userStore = inject(UserStore);
 

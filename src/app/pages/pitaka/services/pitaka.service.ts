@@ -4,6 +4,7 @@ import { IBulkCreateRequest, IBulkFillRequest, IBulkResult, IEditionRequest, ISc
 import { IDataResponse, IResponse } from '@app/core/interfaces/api/i-response';
 import { environment } from '@env/environment';
 import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor';
+
 @Service()
 export class PitakaService {
 
@@ -70,7 +71,7 @@ export class PitakaService {
   }
 
   /** 글이나 번역본이 있으면 409. 메시지를 화면 안에서 보여 주려고 팝업을 끈다 */
-  deleteEditiion(id: number) {
+  deleteEdition(id: number) {
     return this.http.delete<IResponse>(`${this.url}/Edition/${id}`, this.quiet);
   }
   createSection(scriptureId: number, body: ISectionRequest) {

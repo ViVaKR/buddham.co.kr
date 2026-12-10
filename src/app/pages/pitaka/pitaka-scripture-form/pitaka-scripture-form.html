@@ -1,0 +1,46 @@
+<form (ngSubmit)="onSubmit()" #formDirective="ngForm" [formGroup]="form()" class="flex flex-col gap-3">
+
+  <mat-form-field appearance="outline">
+    <mat-label>분류</mat-label>
+    <mat-select formControlName="basket">
+      @for (b of baskets; track b.value) {
+      <mat-option [value]="b.value">{{ b.label }}</mat-option>
+      }
+    </mat-select>
+    <mat-icon matPrefix fontSet="material-icons-outlined">category</mat-icon>
+    @if (hasAnyError('basket')) { <mat-error>{{ errorMessage('basket') }}</mat-error> }
+    <mat-hint align="end">삼장 중 어느 바구니인가</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>제목</mat-label>
+    <input matInput formControlName="title" required autocomplete="off" spellcheck="false">
+    <mat-icon matPrefix fontSet="material-icons-outlined">menu_book</mat-icon>
+    @if (hasAnyError('title')) { <mat-error>{{ errorMessage('title') }}</mat-error> }
+    <mat-hint align="end">예: 금강반야바라밀경</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>원어 제목</mat-label>
+    <input matInput formControlName="titleOriginal" autocomplete="off" spellcheck="false">
+    <mat-icon matPrefix fontSet="material-icons-outlined">translate</mat-icon>
+    @if (hasAnyError('titleOriginal')) { <mat-error>{{ errorMessage('titleOriginal') }}</mat-error> }
+    <mat-hint align="end">예: Vajracchedikā Prajñāpāramitā</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>전통적 귀속</mat-label>
+    <input matInput formControlName="attribution" autocomplete="off" spellcheck="false">
+    <mat-icon matPrefix fontSet="material-icons-outlined">person</mat-icon>
+    @if (hasAnyError('attribution')) { <mat-error>{{ errorMessage('attribution') }}</mat-error> }
+    <mat-hint align="end">예: 불설</mat-hint>
+  </mat-form-field>
+
+  <div class="flex flex-row justify-end gap-3">
+    <button matButton="outlined" type="button" (click)="closed.emit()" [disabled]="loading()">취소</button>
+    <button matButton="filled" type="submit" [disabled]="form().invalid || form().pending || loading()">
+      <mat-icon fontSet="material-icons-outlined">{{ scripture() ? 'edit' : 'add' }}</mat-icon>
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>

@@ -1,0 +1,10 @@
+<body-layout class="w-full">
+  <title-layout [title]="heading" [color]="color" />
+  <div content class="mx-auto w-full max-w-2xl px-4 py-6">
+    <h1 class="mb-4 font-sutra text-xl text-slate-800">새 경전 등록</h1>
+    <p class="mb-6 text-sm text-slate-500">
+      경전의 제목과 분류를 먼저 등록합니다. 저장하면 판본(원문·한역·번역) 추가 화면으로 이어집니다.
+    </p>
+    <pitaka-scripture-form (saved)="onSaved($event)" (closed)="onClosed()" />
+  </div>
+</body-layout>

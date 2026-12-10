@@ -17,18 +17,24 @@ import { htmlLang, textClass } from '@app/pages/pitaka/pitaka-text';
 import { firstValueFrom } from 'rxjs';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
 import { PasteMode, PitakaPaste } from '@app/pages/pitaka/pitaka-paste/pitaka-paste';
+import { PitakaCreate } from '../pitaka-create/pitaka-create';
+import { PitakaEditor } from '../pitaka-editor/pitaka-editor';
 
 @Component({
   imports: [
-    RouterLink,
-    TitleLayout,
-    BodyLayout,
-    PitakaPaste,
-    ...MATERIAL_COMMON
+    ...MATERIAL_COMMON,
+    PitakaCreate,
+    PitakaEditor
   ],
   selector: 'pitaka-karma',
   styleUrl: './pitaka-karma.scss',
-  templateUrl: './pitaka-karma.html',
+  template: `
+    @if(id() === undefined) {
+      <pitaka-create />
+    } @else {
+      <pitaka-editor [id]="id()!" [open] = "open() />
+    }
+  `
 })
 export default class PitakaKarma {
 

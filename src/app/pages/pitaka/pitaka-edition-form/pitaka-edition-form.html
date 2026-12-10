@@ -1,0 +1,83 @@
+<form (ngSubmit)="onSubmit()" #formDirective="ngForm" [formGroup]="form()" class="flex flex-col gap-3">
+
+  <mat-form-field appearance="outline">
+    <mat-label>제목</mat-label>
+    <input matInput formControlName="title" required autocomplete="off" spellcheck="false">
+    <mat-icon matPrefix fontSet="material-icons-outlined">subject</mat-icon>
+    @if (hasAnyError('title')) { <mat-error>{{ errorMessage('title') }}</mat-error> }
+    <mat-hint align="end">예: 구마라집 한역</mat-hint>
+  </mat-form-field>
+
+  <div class="grid gap-3 sm:grid-cols-2">
+    <mat-form-field appearance="outline">
+      <mat-label>언어</mat-label>
+      <input matInput formControlName="language" required autocomplete="off" spellcheck="false"
+             [matAutocomplete]="languageList">
+      <mat-autocomplete #languageList="matAutocomplete">
+        @for (l of languages; track l.code) {
+        <mat-option [value]="l.code">{{ l.code }} · {{ l.label }}</mat-option>
+        }
+      </mat-autocomplete>
+      <mat-icon matPrefix fontSet="material-icons-outlined">translate</mat-icon>
+      @if (hasAnyError('language')) { <mat-error>{{ errorMessage('language') }}</mat-error> }
+      <mat-hint align="end">BCP 47 · 목록에 없으면 직접 입력</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>종류</mat-label>
+      <mat-select formControlName="kind">
+        @for (k of kinds; track k.value) {
+        <mat-option [value]="k.value">{{ k.label }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix fontSet="material-icons-outlined">category</mat-icon>
+      @if (hasAnyError('kind')) { <mat-error>{{ errorMessage('kind') }}</mat-error> }
+      <mat-hint align="end">원전 · 고전 번역 · 현대 번역</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>저본</mat-label>
+    <mat-select formControlName="baseEditionId">
+      <mat-option [value]="null">(없음)</mat-option>
+      @for (e of baseCandidates(); track e.id) {
+      <mat-option [value]="e.id">{{ e.title }} ({{ e.language }})</mat-option>
+      }
+    </mat-select>
+    <mat-icon matPrefix fontSet="material-icons-outlined">link</mat-icon>
+    <mat-hint align="end">번역이라면 무엇을 보고 옮겼는가 (같은 경전의 판본만)</mat-hint>
+  </mat-form-field>
+
+  <div class="grid gap-3 sm:grid-cols-2">
+    <mat-form-field appearance="outline">
+      <mat-label>번역자 · 편자</mat-label>
+      <input matInput formControlName="contributor" autocomplete="off" spellcheck="false">
+      <mat-icon matPrefix fontSet="material-icons-outlined">person</mat-icon>
+      @if (hasAnyError('contributor')) { <mat-error>{{ errorMessage('contributor') }}</mat-error> }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>이용 조건 (라이선스)</mat-label>
+      <input matInput formControlName="license" autocomplete="off" spellcheck="false">
+      <mat-icon matPrefix fontSet="material-icons-outlined">gavel</mat-icon>
+      @if (hasAnyError('license')) { <mat-error>{{ errorMessage('license') }}</mat-error> }
+      <mat-hint align="end">예: 퍼블릭 도메인</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>출처</mat-label>
+    <input matInput formControlName="source" autocomplete="off" spellcheck="false">
+    <mat-icon matPrefix fontSet="material-icons-outlined">source</mat-icon>
+    @if (hasAnyError('source')) { <mat-error>{{ errorMessage('source') }}</mat-error> }
+    <mat-hint align="end">원문을 가져온 곳 (대정장 번호, 사이트 등)</mat-hint>
+  </mat-form-field>
+
+  <div class="flex flex-row justify-end gap-3">
+    <button matButton="outlined" type="button" (click)="closed.emit()" [disabled]="loading()">취소</button>
+    <button matButton="filled" type="submit" [disabled]="form().invalid || form().pending || loading()">
+      <mat-icon fontSet="material-icons-outlined">{{ edition() ? 'edit' : 'add' }}</mat-icon>
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>

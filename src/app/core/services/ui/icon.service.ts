@@ -1,8 +1,8 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class IconService {
   private matIconRegistry = inject(MatIconRegistry);
   private sanitizer = inject(DomSanitizer);
