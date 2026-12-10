@@ -39,7 +39,7 @@ try {
 
     $Release          = Get-Date -Format 'yyyyMMdd_HHmmss'
     $RemoteReleaseDir = "$RemoteBaseDir/releases/$Release"
-
+j
     Write-Step "📦 Release: $Release" Green
     Write-Step "🚀 Deploying to $RemoteHost..." Green
 
