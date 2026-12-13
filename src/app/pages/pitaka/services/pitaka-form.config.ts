@@ -10,7 +10,7 @@ import {
 /** 서버·DB 와 같은 한도 (PitakaConfigurations) */
 export const LIMITS = {
   title: 500,
-  atrribution: 200,
+  attribution: 200,
   language: 35,
   person: 300,
   source: 2000
@@ -30,7 +30,7 @@ export function createScriptureConfig(data: IScripture | null): IFormConfig<IScr
         validators: [Validators.required]
       },
       title: {
-        defaultValue: data?.basket ?? '',
+        defaultValue: data?.title ?? '',
         validators: [Validators.required, Validators.maxLength(LIMITS.title), notBlank],
       },
       titleOriginal: {
@@ -39,7 +39,7 @@ export function createScriptureConfig(data: IScripture | null): IFormConfig<IScr
       },
       attribution: {
         defaultValue: data?.attribution ?? '',
-        validators: [Validators.maxLength(LIMITS.atrribution)]
+        validators: [Validators.maxLength(LIMITS.attribution)]
       },
     }
   }
@@ -56,11 +56,21 @@ export function createEditionConfig(data: IEdition | null): IFormConfig<IEdition
         defaultValue: data?.language ?? '',
         validators: [Validators.required, Validators.maxLength(LIMITS.language), notBlank],
       },
-      kind: { defaultValue: data?.kind ?? 'source', validators: [Validators.required] },
-      contributor: { defaultValue: data?.contributor ?? '', validators: [Validators.maxLength(LIMITS.person)] },
-      source: { defaultValue: data?.source ?? '', validators: [Validators.maxLength(LIMITS.source)] },
-      license: { defaultValue: data?.license ?? '', validators: [Validators.maxLength(LIMITS.person)] },
-      baseEditionId: { defaultValue: data?.baseEditionId ?? null },
+      kind: {
+        defaultValue: data?.kind ?? 'source', validators: [Validators.required]
+      },
+      contributor: {
+        defaultValue: data?.contributor ?? '', validators: [Validators.maxLength(LIMITS.person)]
+      },
+      source: {
+        defaultValue: data?.source ?? '', validators: [Validators.maxLength(LIMITS.source)]
+      },
+      license: {
+        defaultValue: data?.license ?? '', validators: [Validators.maxLength(LIMITS.person)]
+      },
+      baseEditionId: {
+        defaultValue: data?.baseEditionId ?? null
+      },
     },
   };
 }

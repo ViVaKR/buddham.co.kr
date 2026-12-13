@@ -1,6 +1,5 @@
-import { Q } from '@angular/cdk/keycodes';
 import { HttpParams } from '@angular/common/http';
-import { computed, Injectable, Service, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RsCode } from '@app/core/enums/rs-code';
 import { ICursorPagedQuery } from '@app/core/interfaces/api/i-query';
@@ -9,14 +8,12 @@ import { BaseGenericService } from '@app/core/services/base/base-generic-service
 import {
   catchError,
   debounceTime,
-  distinctUntilChanged,
   finalize,
   map,
   Observable,
   of,
   skip,
   switchMap,
-  tap,
 } from 'rxjs';
 
 @Service()

@@ -1,7 +1,7 @@
 import { httpResource } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { IClientInfoRequest } from '@app/core/interfaces/api/request/i-client-info.request';
-import { IPublicIpRequest, IPublicIpText } from '@app/core/interfaces/api/request/i-public-ip.request';
+import { IPublicIpText } from '@app/core/interfaces/api/request/i-public-ip.request';
 import { BaseService } from '@app/core/services/base/base.service';
 import { Observable } from 'rxjs';
 

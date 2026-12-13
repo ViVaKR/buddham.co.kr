@@ -17,6 +17,7 @@ import { IReply } from '@app/core/interfaces/ui/i-reply';
 import { ILikeResponse } from '@app/core/interfaces/ui/i-like-response';
 import { IThreadConfig } from '@app/core/interfaces/ui/i-thread-config';
 import { ScrollTo } from '../scroll-to/scroll-to';
+import { TemplateRef } from '@angular/core';
 
 @Component({
   selector: 'cursor-accordion-table',
@@ -48,6 +49,12 @@ export class CursorAccordionTable<
   cols = input<IColumnDef[]>([]);
   data = input<T[]>([]);
   showSearch = input<boolean>(true);
+
+  // 추가 부분
+  sortable = input<boolean>(true);
+  searchPlaceholder = input<string>('이름, 이메일 등 고속 스캔 지원');
+  rowActions = input<TemplateRef<{ $implicit: T }> | null>(null);
+
 
   // 🚨 커서 페이징의 핵심 상태들
   hasMore = input<boolean>(false);

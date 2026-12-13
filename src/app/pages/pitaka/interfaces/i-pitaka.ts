@@ -7,6 +7,7 @@ export interface IScripture {
   title: string;
   titleOriginal?: string | null;
   attribution?: string | null;
+  userId: string;
   createdAt: string;
 }
 

@@ -24,6 +24,7 @@ export class PitakaService {
     return this.http.get<IDataResponse<ISegmentPage>>(`${this.url}/${scriptureId}/Segments`, { params });
 
   }
+
   // ── 편찬 (Admin / Monk / Editor) ─────────────────────────
   /** 수정용 최신본. Revision 이 들어 있으므로 캐시를 거치지 않는다 */
   getSegment(id: number) {
@@ -34,6 +35,7 @@ export class PitakaService {
   createSegment(scriptureId: number, body: ISegmentRequest) {
     return this.http.post<IDataResponse<number>>(`${this.url}/${scriptureId}/Segment`, body, this.quiet);
   }
+
   updateSegment(id: number, body: ISegmentRequest) {
     return this.http.put<IResponse>(`${this.url}/Segment/${id}`, body, this.quiet);
   }
@@ -44,18 +46,29 @@ export class PitakaService {
 
   /** 모양 A: 한 판본의 줄들로 새 구절 여러 개를 만든다 */
   bulkCreate(scriptureId: number, body: IBulkCreateRequest) {
-    return this.http.post<IDataResponse<IBulkResult>>(`${this.url}/${scriptureId}/Segments/Bulk`, body, this.quiet);
+    return this.http.post<IDataResponse<IBulkResult>>(
+      `${this.url}/${scriptureId}/Segments/Bulk`,
+      body,
+      this.quiet);
   }
 
   /** 모양 B: 이 판본의 글이 없는 구절을 순서대로 채운다 */
   bulkFill(scriptureId: number, body: IBulkFillRequest) {
-    return this.http.put<IDataResponse<IBulkResult>>(`${this.url}/${scriptureId}/Segments/Fill`, body, this.quiet);
+    return this.http.put<IDataResponse<IBulkResult>>(
+      `${this.url}/${scriptureId}/Segments/Fill`,
+      body,
+      this.quiet);
   }
 
   // ── 경전·판본 (폼 명령에서 쓴다: 오류 알림은 인터셉터에 맡긴다) ──
   /** 응답 content 는 새 경전의 id (또는 id 를 가진 객체) */
   createScripture(body: IScriptureRequest) {
     return this.http.post<IDataResponse<number | { id: number }>>(`${this.url}/Create`, body);
+  }
+
+  /** 소프트 삭제. 판본·품·구절이 남아 있으면 서버가 409 */
+  deleteScripture(id: number) {
+    return this.http.delete<IResponse>(`${this.url}/Delete/${id}`, this.quiet);
   }
 
   updateScripture(id: number, body: IScriptureRequest) {
@@ -75,6 +88,9 @@ export class PitakaService {
     return this.http.delete<IResponse>(`${this.url}/Edition/${id}`, this.quiet);
   }
   createSection(scriptureId: number, body: ISectionRequest) {
-    return this.http.post<IResponse>(`${this.url}/${scriptureId}/Section`, body, this.quiet);
+    return this.http.post<IResponse>(
+      `${this.url}/${scriptureId}/Section`,
+      body,
+      this.quiet);
   }
 }

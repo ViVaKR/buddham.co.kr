@@ -11,7 +11,8 @@
   @if (showSearch()) {
   <mat-form-field class="w-full search-field glass-input">
     <mat-label class="text-sky-700/70">검색어 입력...</mat-label>
-    <input matInput (keyup)="applyFilter($event)" #input placeholder="이름, 이메일 등 고속 스캔 지원">
+
+    <input matInput (keyup)="applyFilter($event)" #input [placeholder]="searchPlaceholder()">
 
     @if (isServerSearchActive()) {
     <mat-icon matSuffix class="text-sky-500 animate-spin" matTooltip="서버 pg_trgm 인덱스 실시간 검색 중">sync</mat-icon>
@@ -61,7 +62,7 @@
         <!-- 헤더 -->
         <th mat-header-cell *matHeaderCellDef
             [matTooltip]="col.placeHoder || ''"
-            mat-sort-header
+            mat-sort-header [disabled]="!sortable()"
             class="text-sky-900 font-semibold bg-sky-50/50 max-md:w-auto">
 
           <span
@@ -189,10 +190,16 @@
 
                 <!-- 하단 바로가기 버튼 그룹 -->
                 <div class="mt-6 flex justify-center gap-3 items-center">
+
+                  @if(rowActions(); as actions) {
+                  <ng-container *ngTemplateOutlet="actions; context: { $implicit: element }" />
+                  } @else {
                   <button matButton="elevated" (click)="goTo(element.id)">
                     <mat-icon>open_in_new</mat-icon>
                     <span class="ml-1 text-sm font-semibold"> 관리 (ID: {{ element.id }})</span>
                   </button>
+                  }
+
                 </div>
 
               </div>
