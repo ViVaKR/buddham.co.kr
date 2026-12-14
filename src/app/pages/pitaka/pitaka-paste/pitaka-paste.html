@@ -8,18 +8,21 @@
 
   <!-- 1. 무엇을 할까 -->
   <div class="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="입력 방식">
+
     <button type="button" role="radio" [attr.aria-checked]="mode() === 'create'" (click)="setMode('create')"
             class="rounded-lg border px-3 py-2 text-left text-sm"
             [class]="mode() === 'create' ? 'border-amber-500 bg-amber-50 text-amber-900' : 'border-slate-300 hover:bg-slate-50'">
       <span class="font-medium">새 구절 만들기</span>
-      <span class="block text-xs text-slate-500">줄마다 구절 하나를 새로 만듭니다. 원문·한역을 처음 넣을 때.</span>
+      <span class="block text-xs text-slate-500">구절을 새로 만듭니다. 원문·한역을 처음 넣을 때.</span>
     </button>
+
     <button type="button" role="radio" [attr.aria-checked]="mode() === 'fill'" (click)="setMode('fill')"
             class="rounded-lg border px-3 py-2 text-left text-sm"
             [class]="mode() === 'fill' ? 'border-amber-500 bg-amber-50 text-amber-900' : 'border-slate-300 hover:bg-slate-50'">
       <span class="font-medium">빈 칸 채우기</span>
       <span class="block text-xs text-slate-500">글이 없는 구절에 순서대로 얹습니다. 번역을 붙일 때. 이미 있는 글은 건드리지 않습니다.</span>
     </button>
+
   </div>
 
   <!-- 2. 어느 판본, 어디에 -->
@@ -60,7 +63,10 @@
       <input type="checkbox" [checked]="isAiDraft()" (change)="onAi($event)" />
       AI 초역
     </label>
+    } @else {
+    <span class="pb-1.5 text-xs text-slate-400">원전은 AI 표시가 붙지 않습니다</span>
     }
+
   </div>
 
   <!-- 3. 붙여넣기 -->

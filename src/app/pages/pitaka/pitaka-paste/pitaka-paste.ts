@@ -58,8 +58,32 @@ export class PitakaPaste {
 
   readonly edition = computed(() => this.editions().find((e) => e.id === this.editionId()) ?? this.editions()[0]);
 
-  // 한글번역 켜짐 상태/ 한역은 꺼짐 상태 
-  readonly isAiDraft = computed(() => this.aiOverride() ?? this.edition()?.kind !== 'modernTranslation');
+  /**
+   * AI 초역 표시. 판본 종류로 기본값을 정한다.
+   *  - 원전(source)    : 항상 false (화면에서도 숨김)
+   *  - 고전 번역(한역) : 기본 꺼짐
+   *  - 현대 번역       : 기본 켜짐
+   * 사용자가 바꾸면(aiOverride) 그 값을 따른다. 단, 원전은 바꿀 수 없다.
+   */
+  readonly isAiDraft = computed(() => {
+    const kind = this.edition()?.kind;
+    if (kind === 'source') return false;
+    return this.aiOverride() ?? (kind === 'modernTranslation');
+  });
+  /** 방식이 글 모양과 어긋나 보일 때의 안내. 저장을 막지는 않는다 */
+  readonly splitHint = computed<string | null>(() => {
+    const text = this.raw().replace(/\r\n?/g, '\n').trim();
+    if (!text) return null;
+    const blocks = text
+      .split(/\n[ \t]*\n/)
+      .map((b) => b.split('\n').map((l) => l.trim()).filter(Boolean))
+      .filter((b) => b.length > 0);
+    if (this.split() === 'line' && blocks.length > 1 && blocks.some((b) => b.length > 1))
+      return '빈 줄로 나뉜 여러 줄 덩어리가 보입니다. 게송처럼 한 구절이 여러 줄이면 "빈 줄마다 구절"을 고르세요.';
+    if (this.split() === 'blank' && blocks.length === 1 && blocks[0].length > 1)
+      return '빈 줄이 없어 붙여넣은 전체가 구절 하나가 됩니다. 여러 구절이면 구절 사이에 빈 줄을 넣거나 "줄마다 구절"을 고르세요.';
+    return null;
+  });
 
   /** 붙여넣은 글 → 줄 목록. 줄 앞뒤 공백은 지우고 빈 줄은 건너뛴다 */
   readonly lines = computed<string[]>(() => {
