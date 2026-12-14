@@ -13,6 +13,7 @@ import { PitakaEditions } from '@app/pages/pitaka/pitaka-editions/pitaka-edition
 import { PasteMode, PitakaPaste } from '@app/pages/pitaka/pitaka-paste/pitaka-paste';
 import { PitakaScriptureForm } from '@app/pages/pitaka/pitaka-scripture-form/pitaka-scripture-form';
 import { htmlLang, textClass } from '@app/pages/pitaka/pitaka-text';
+import { PitakaAccessService } from '@app/pages/pitaka/services/pitaka-access.service';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 import { firstValueFrom } from 'rxjs';
 
@@ -33,6 +34,7 @@ type Panel = 'paste' | 'info' | 'editions';
 })
 export class PitakaEditor {
   private readonly service = inject(PitakaService);
+  private readonly access = inject(PitakaAccessService);
   private readonly alerts = inject(AlertService);
   private readonly loader = inject(LoaderService);
 
@@ -48,11 +50,13 @@ export class PitakaEditor {
   readonly scripture = httpResource<IDataResponse<IScripture>>(() => `${this.service.url}/Read/${this.id()}`);
   readonly outline = httpResource<IDataResponse<IOutline>>(() => `${this.service.url}/${this.id()}/Outline`);
 
+  /** 경전을 읽어 온 뒤에야 판단한다. 남의 경전이면 편찬실을 열지 않는다 */
+  readonly allowed = computed(() => !this.scripture.hasValue() || this.access.canManage(this.scripture.value().content?.userId));
+
   /** 경전 정보 패널에 넘길 값 */
   readonly info = computed<IScripture | null>(() => (this.scripture.hasValue() ? (this.scripture.value().content ?? null) : null));
 
   readonly sections = computed(() => (this.outline.hasValue() ? (this.outline.value().content?.sections ?? []) : []));
-
   readonly editions = computed<IEdition[]>(() => (this.outline.hasValue() ? (this.outline.value().content?.editions ?? []) : []));
 
   // ── 목록 ──────────────────────────────────────────────
@@ -119,9 +123,8 @@ export class PitakaEditor {
         this.base.set(null);
         this.panel.set(this.startPanel() === 'editions' ? 'editions' : null);
         void this.loadAll();
-      })
-    })
-
+      });
+    });
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -376,14 +379,13 @@ export class PitakaEditor {
     } finally {
       this.busy.set(false);
     }
-
   }
 
   private fail(error: unknown): void {
     const http = error instanceof HttpErrorResponse ? error : null;
     const server = typeof http?.error?.message === 'string' ? http.error.message : null;
     const text =
-      http?.status === 0 ? '네트워크 연결을 확인해 주세요' :
+      http?.status === 0 ? '네트워크 연결을 확인해 주세요.' :
         http?.status === 403 ? '편찬 권한이 없습니다.' :
           server ?? '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
     this.message.set({ kind: http?.status === 409 ? 'conflict' : 'error', text });

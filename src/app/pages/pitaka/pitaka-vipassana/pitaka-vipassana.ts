@@ -7,6 +7,7 @@ import { httpResource } from '@angular/common/http';
 import { IEdition, IOutline, IScripture, ISegment, ISegmentPage } from '@app/pages/pitaka/interfaces/i-pitaka';
 import { UserStore } from '@app/core/services/auth/user.store';
 import { EDITOR_ROLES } from '@app/pages/pitaka/pitaka-roles';
+import { PitakaAccessService } from '@app/pages/pitaka/services/pitaka-access.service';
 
 @Component({
   imports: [RouterLink],
@@ -14,12 +15,11 @@ import { EDITOR_ROLES } from '@app/pages/pitaka/pitaka-roles';
   styleUrl: './pitaka-vipassana.scss',
   templateUrl: './pitaka-vipassana.html',
 })
+
 export default class PitakaVipassana {
   private readonly service = inject(PitakaService);
-  private readonly userStore = inject(UserStore);
+  private readonly access = inject(PitakaAccessService);
 
-  /** 편찬 자격자에게만 '편찬' 링크를 보인다 */
-  readonly canEdit = computed(() => this.userStore.hasAnyRole(EDITOR_ROLES));
 
   /** 라우트의 :id (withComponentInputBinding) */
   readonly id = input.required({ transform: numberAttribute });
@@ -34,24 +34,19 @@ export default class PitakaVipassana {
   private readonly hidden = signal<ReadonlySet<number>>(new Set());
   private request = 0;
 
-  readonly title = computed(() =>
-    this.scripture.hasValue() ? this.scripture.value().content : undefined
-  );
+  /** 관리자이거나 이 경전을 등록한 본인에게만 '편찬' 링크를 보인다 */
+  readonly canEdit = computed(() => this.access.canManage(this.title()?.userId));
 
-  readonly editions = computed(() =>
-    this.outline.hasValue() ? this.outline.value().content?.editions ?? [] : []
-  );
-
+  readonly title = computed(() => (this.scripture.hasValue() ? this.scripture.value().content : undefined));
+  readonly editions = computed(() => (this.outline.hasValue() ? this.outline.value().content?.editions ?? [] : []));
   private readonly sectionTitles = computed(
-    () => new Map((this.outline.hasValue() ? this.outline.value().content?.sections
-      ?? [] : []).map((s) => [s.id, s.title])),
+    () => new Map((this.outline.hasValue() ? this.outline.value().content?.sections ?? [] : []).map((s) => [s.id, s.title])),
   );
 
   /** 화면에 그릴 모양: 판본 순서(원문 → 한역 → 한글)대로 정렬하고 품 제목을 붙인다 */
   readonly rows = computed(() => {
     const visible = this.editions().filter((e) => !this.hidden().has(e.id));
     let previous: number | null = null;
-
     return this.segments().map((segment) => {
       const heading =
         segment.sectionId !== null && segment.sectionId !== previous
@@ -62,9 +57,8 @@ export default class PitakaVipassana {
         const text = segment.texts.find((t) => t.editionId === edition.id);
         return text ? [{ edition, text }] : [];
       });
-      return { id: segment.id, heading, texts }
+      return { id: segment.id, heading, texts };
     });
-
   });
 
   constructor() {

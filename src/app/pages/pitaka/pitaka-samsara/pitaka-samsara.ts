@@ -1,8 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Paths } from '@app/data/menu-data';
 import { RouterLink } from '@angular/router';
-import { UserStore } from '@app/core/services/auth/user.store';
-import { ADMIN_ROLES, EDITOR_ROLES } from '@app/pages/pitaka/pitaka-roles';
 import { PitakaListService } from '@app/pages/pitaka/services/pitaka-list.service';
 import { IScriptureRow } from '@app/pages/pitaka/interfaces/i-scripture-row';
 import { PITAKA_COLUMNS } from '@app/layout/table-columns/pitaka.columns';
@@ -16,6 +14,7 @@ import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { PitakaAccessService } from '@app/pages/pitaka/services/pitaka-access.service';
 @Component({
   imports: [
     CursorAccordionTable,
@@ -30,7 +29,6 @@ import { firstValueFrom } from 'rxjs';
   providers: [DatePipe, CurrencyPipe]
 })
 export default class PitakaSamsara {
-
   readonly title = Paths.Pitaka.ko;
   readonly color = Paths.Pitaka.color;
   readonly detailUrl = `${Paths.Pitaka.url}/vipassana`;
@@ -38,14 +36,12 @@ export default class PitakaSamsara {
   readonly service = inject(PitakaListService);
   private readonly pitaka = inject(PitakaService);
   private readonly alerts = inject(AlertService);
-  private readonly userStore = inject(UserStore);
+  private readonly access = inject(PitakaAccessService);
 
   readonly columns = PITAKA_COLUMNS;
 
-  /** 편찬 자격자에게만 '편찬' 버튼과 '새 경전' 을 보인다 */
-  readonly canEdit = computed(() => this.userStore.hasAnyRole(EDITOR_ROLES));
-
-  private readonly isAdmin = computed(() => this.userStore.hasAnyRole(ADMIN_ROLES));
+  /** 편찬 자격자에게만 '새 경전' 을 보인다 */
+  readonly canCreate = this.access.isEditor;
 
   readonly busy = signal(false);
   readonly message = signal<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -54,17 +50,16 @@ export default class PitakaSamsara {
     this.service.items().map((x) => ({ ...x, basketLabel: BASKET_LABELS[x.basket] })),
   );
 
-  /** 관리자이거나, 편찬 자격이 있는 입력자 본인. 실제 권한은 서버가 다시 확인한다 */
-  canDelete(row: IScriptureRow): boolean {
-    if (this.isAdmin()) return true;
-    const me = this.userStore.userId();
-    return this.canEdit() && row.userId?.toLowerCase() === String(me).toLowerCase();
+  /** '편찬'·'삭제' 버튼: 관리자이거나 그 경전을 등록한 본인 */
+  canManage(row: IScriptureRow): boolean {
+    return this.access.canManage(row.userId);
   }
 
   async remove(row: IScriptureRow): Promise<void> {
     if (this.busy()) return;
     const ok = await this.alerts.openConfirm(
-      `「${row.title}」 경전을 삭제할까요?\n(숨김 처리되며 기록은 보존됩니다)`,);
+      `「${row.title}」 경전을 삭제할까요?\n(숨김 처리되며 기록은 보존됩니다)`,
+    );
     if (!ok) return;
 
     this.busy.set(true);
@@ -79,8 +74,8 @@ export default class PitakaSamsara {
       this.message.set({
         kind: 'error',
         text:
-          http?.status === 0 ? '네트워크 연결을 확인해 주세요' :
-            http?.status === 403 ? '삭제 권한이 없습니다. (등록한 분이나 관리자만 지울 수 있습니다.)' :
+          http?.status === 0 ? '네트워크 연결을 확인해 주세요.' :
+            http?.status === 403 ? '삭제 권한이 없습니다. (등록한 분이나 관리자만 지울 수 있습니다)' :
               server ?? '삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.',
       });
     } finally {

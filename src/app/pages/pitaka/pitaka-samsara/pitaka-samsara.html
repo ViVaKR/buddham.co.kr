@@ -1,7 +1,7 @@
 <body-layout>
   <title-layout [title]="title" [color]="color" />
   <div content>
-    @if (canEdit()) {
+    @if (canCreate()) {
     <div class="mb-3 text-right">
       <a routerLink="/Pitaka/karma" class="text-sm text-slate-500 hover:text-amber-700">+ 새 경전</a>
     </div>
@@ -35,13 +35,13 @@
     <mat-icon>auto_stories</mat-icon>
     <span class="ml-1 text-sm font-semibold">읽기</span>
   </a>
-  @if (canEdit()) {
+  @if (canManage(row)) {
   <a matButton="outlined" [routerLink]="['/Pitaka/karma', row.id]">
     <mat-icon>edit_note</mat-icon>
     <span class="ml-1 text-sm font-semibold">편찬</span>
   </a>
   }
-  @if (canDelete(row)) {
+  @if (canManage(row)) {
   <button matButton="outlined" type="button" class="text-red-600" [disabled]="busy()" (click)="remove(row)">
     <mat-icon>delete</mat-icon>
     <span class="ml-1 text-sm font-semibold">삭제</span>
