@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { IEdition, ISection, ISegment } from '@app/pages/pitaka/interfaces/i-pitaka';
+import { pitakaErrorText } from '@app/pages/pitaka/pitaka-error';
 import { htmlLang, textClass } from '@app/pages/pitaka/pitaka-text';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 import { firstValueFrom } from 'rxjs';
@@ -211,12 +212,6 @@ export class PitakaPaste {
   }
 
   private fail(error: unknown): void {
-    const http = error instanceof HttpErrorResponse ? error : null;
-    const server = typeof http?.error?.message === 'string' ? http.error.message : null;
-    this.error.set(
-      http?.status === 0 ? '네트워크 연결을 확인해 주세요.' :
-        http?.status === 403 ? '편찬 권한이 없습니다.' :
-          server ?? '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',
-    );
+    this.error.set(pitakaErrorText(error));
   }
 }

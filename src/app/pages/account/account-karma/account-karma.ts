@@ -24,7 +24,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { catchError, EMPTY, exhaustMap, finalize, firstValueFrom, Observable, of, Subject } from 'rxjs';
 import { IFileRequest } from '@app/core/interfaces/api/request/i-file.request';
 import { AlertService } from '@app/core/services/ui/alert.service';
-import { TruncatePipe } from "../../../core/pipes/truncate-pipe";
+import { TruncatePipe } from "@app/core/pipes/truncate-pipe";
 import { FileManagerService } from '@app/core/services/file/file-manager.service';
 import { UniqueValidators } from '@app/core/classes/unique-validators';
 import { UserService } from '@app/core/services/auth/user.service';
@@ -33,10 +33,15 @@ import { BaseDirective } from '@app/core/directives/base.directive';
 
 @Component({
   selector: 'account-karma',
-  imports: [BodyLayout, TitleLayout, CommonModule,
+  imports: [
+    BodyLayout,
+    TitleLayout,
+    CommonModule,
     ...MATERIAL_COMMON,
     MatIconModule,
-    TextStyleSelector, ScrollTo, TruncatePipe],
+    TextStyleSelector,
+    ScrollTo,
+    TruncatePipe],
   templateUrl: './account-karma.html',
   styleUrl: './account-karma.scss',
   hostDirectives: [BaseDirective],

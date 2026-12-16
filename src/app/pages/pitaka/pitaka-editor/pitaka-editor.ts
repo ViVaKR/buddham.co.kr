@@ -10,6 +10,7 @@ import { TitleLayout } from '@app/layout/title-layout/title-layout';
 import { IDraft } from '@app/pages/pitaka/interfaces/i-draft';
 import { IEdition, IOutline, IScripture, ISegment, ISegmentPage, ITextRequest } from '@app/pages/pitaka/interfaces/i-pitaka';
 import { PitakaEditions } from '@app/pages/pitaka/pitaka-editions/pitaka-editions';
+import { pitakaErrorText } from '@app/pages/pitaka/pitaka-error';
 import { PasteMode, PitakaPaste } from '@app/pages/pitaka/pitaka-paste/pitaka-paste';
 import { PitakaScriptureForm } from '@app/pages/pitaka/pitaka-scripture-form/pitaka-scripture-form';
 import { htmlLang, textClass } from '@app/pages/pitaka/pitaka-text';
@@ -382,12 +383,7 @@ export class PitakaEditor {
   }
 
   private fail(error: unknown): void {
-    const http = error instanceof HttpErrorResponse ? error : null;
-    const server = typeof http?.error?.message === 'string' ? http.error.message : null;
-    const text =
-      http?.status === 0 ? '네트워크 연결을 확인해 주세요.' :
-        http?.status === 403 ? '편찬 권한이 없습니다.' :
-          server ?? '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
-    this.message.set({ kind: http?.status === 409 ? 'conflict' : 'error', text });
+    const conflict = error instanceof HttpErrorResponse && error.status === 409;
+    this.message.set({ kind: conflict ? 'conflict' : 'error', text: pitakaErrorText(error) });
   }
 }

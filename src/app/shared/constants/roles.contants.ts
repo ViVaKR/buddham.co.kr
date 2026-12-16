@@ -31,7 +31,7 @@ export const Roles = {
   Editor: [Role.Editor, Role.Monk, Role.Dev, Role.Admin],
 
   /** 스님 회원 이상 (경전 관리) */
-  Monk: [Role.Monk, Role.Dev, Role.Admin],
+  Monk: [Role.Monk, Role.Dev, Role.Admin, Role.Editor],
 
   /** 개발자 이상 */
   Dev: [Role.Dev, Role.Admin],
