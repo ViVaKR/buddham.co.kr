@@ -17,17 +17,18 @@ import { htmlLang, textClass } from '@app/pages/pitaka/pitaka-text';
 import { PitakaAccessService } from '@app/pages/pitaka/services/pitaka-access.service';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 import { firstValueFrom } from 'rxjs';
+import { PitakaSections } from '@app/pages/pitaka/pitaka-sections/pitaka-sections';
 
-type Panel = 'paste' | 'info' | 'editions';
+type Panel = 'paste' | 'info' | 'editions' | 'sections';
 
 @Component({
   imports: [
     RouterLink,
-    BodyLayout,
-    TitleLayout,
+    BodyLayout, TitleLayout,
     PitakaPaste,
     PitakaScriptureForm,
-    PitakaEditions
+    PitakaEditions,
+    PitakaSections,
   ],
   selector: 'pitaka-editor',
   styleUrl: './pitaka-editor.scss',
@@ -349,6 +350,11 @@ export class PitakaEditor {
 
   /** 판본이 바뀌었다: 입력칸 목록을 다시 읽는다 (패널은 열어 둔다) */
   onEditionsChanged(): void {
+    this.outline.reload();
+  }
+
+  /** 품 이름이 바뀌었거나 지워졌다: 품 목록을 다시 읽는다 (패널은 열어 둔다) */
+  onSectionsChanged(): void {
     this.outline.reload();
   }
 

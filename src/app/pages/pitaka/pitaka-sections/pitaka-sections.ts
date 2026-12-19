@@ -1,12 +1,12 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { ISection } from '@app/pages/pitaka/interfaces/i-pitaka';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 
 @Component({
-  imports: [],
-  selector: 'viv-pitaka-sections',
+  selector: 'pitaka-sections',
   styleUrl: './pitaka-sections.scss',
   templateUrl: './pitaka-sections.html',
 })
@@ -28,10 +28,7 @@ export class PitakaSections {
   readonly message = signal<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
   /** 화면에는 보이는 순서(SortOrder)대로 */
-  readonly rows = computed(
-    () => [...this.sections()]
-      .sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)
-  );
+  readonly rows = computed(() => [...this.sections()].sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id));
 
   startEdit(s: ISection): void {
     this.editingId.set(s.id);
@@ -54,11 +51,36 @@ export class PitakaSections {
       this.cancel();
       return;
     }
-
     this.busy.set(true);
     this.message.set(null);
     try {
+      await firstValueFrom(
+        this.service.updateSection(this.scriptureId(), s.id, {
+          parentId: s.parentId,
+          kind: s.kind as 'division' | 'chapter' | 'verse',
+          title,
+          sortOrder: s.sortOrder,
+        }),
+      );
+      this.editingId.set(null);
+      this.message.set({ kind: 'ok', text: `품 이름을 "${title}"(으)로 바꾸었습니다.` });
+      this.changed.emit();
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
+  async remove(s: ISection): Promise<void> {
+    if (this.busy()) return;
+    if (!(await this.alerts.openConfirm(`품 "${s.title}"을(를) 삭제할까요? 구절이 남아 있으면 삭제되지 않습니다.`))) return;
+    this.busy.set(true);
+    this.message.set(null);
+    try {
+      await firstValueFrom(this.service.deleteSection(s.id));
+      this.message.set({ kind: 'ok', text: `품 "${s.title}"을(를) 삭제했습니다.` });
+      this.changed.emit();
     } catch (e) {
       this.fail(e);
     } finally {

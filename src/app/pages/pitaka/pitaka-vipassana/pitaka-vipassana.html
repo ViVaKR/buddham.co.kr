@@ -1,7 +1,9 @@
 <article class="mx-auto w-full max-w-3xl px-4 py-8">
-  <a routerLink="/Pitaka/samsara" class="text-sm text-slate-400 hover:text-amber-700">← 경전 목록</a>
+  <a routerLink="/Pitaka/samsara"
+     class="text-sm text-slate-400 hover:text-amber-700">← 경전 목록</a>
   @if (canEdit()) {
-  <a [routerLink]="['/Pitaka/karma', id()]" class="ml-4 text-sm text-slate-400 hover:text-amber-700">편찬</a>
+  <a [routerLink]="['/Pitaka/karma', id()]"
+     class="ml-4 text-sm text-slate-400 hover:text-amber-700">편찬</a>
   }
 
   @if (title(); as s) {
@@ -16,6 +18,11 @@
   }
 
   <div class="flex flex-wrap justify-center gap-2 border-y border-amber-200/70 py-3">
+    @if (missing()) {
+    <p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-center text-sm text-amber-900">
+      찾던 구절을 이 경전에서 찾지 못했습니다. 삭제되었거나 번호가 바뀌었을 수 있습니다.
+    </p>
+    }
     @for (edition of editions(); track edition.id) {
     <button type="button" [attr.aria-pressed]="isShown(edition)" (click)="toggle(edition)"
             class="rounded-full border px-4 py-1 text-sm"
@@ -29,7 +36,13 @@
   @if (row.heading) {
   <h2 class="mt-10 mb-2 text-center font-sutra text-amber-800">{{ row.heading }}</h2>
   }
-  <section class="flex flex-col gap-4 border-b border-slate-200 py-6">
+
+  <section [id]="'seg-' + row.id"
+           class="flex scroll-mt-24 flex-col gap-4 border-b border-slate-200 py-6"
+           [class.bg-amber-50]="focusId() === row.id"
+           [class.rounded-lg]="focusId() === row.id"
+           [class.px-3]="focusId() === row.id">
+
     @for (item of row.texts; track item.edition.id) {
     <div>
       <p class="whitespace-pre-line" [class]="textClass(item.edition.language)"
@@ -46,7 +59,9 @@
     @if (loading()) {
     <p class="text-slate-400">불러오는 중…</p>
     } @else if (failed()) {
-    <button type="button" class="underline text-slate-500" (click)="load()">불러오지 못했습니다. 다시 시도</button>
+    <button type="button" class="underline text-slate-500" (click)="load()">
+      불러오지 못했습니다. 다시 시도
+    </button>
     } @else if (next()) {
     <button type="button" class="btn-primary" (click)="load()">이어서 읽기</button>
     } @else if (segments().length === 0) {

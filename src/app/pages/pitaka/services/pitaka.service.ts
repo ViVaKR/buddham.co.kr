@@ -4,6 +4,7 @@ import { IBulkCreateRequest, IBulkFillRequest, IBulkResult, IEditionRequest, ISc
 import { IDataResponse, IResponse } from '@app/core/interfaces/api/i-response';
 import { environment } from '@env/environment';
 import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor';
+import { ISearchHit } from '../interfaces/i-search-hit';
 
 @Service()
 export class PitakaService {
@@ -92,5 +93,20 @@ export class PitakaService {
       `${this.url}/${scriptureId}/Section`,
       body,
       this.quiet);
+  }
+  /** 품 이름 수정 */
+  updateSection(scriptureId: number, id: number, body: ISectionRequest) {
+    return this.http.put<IResponse>(`${this.url}/${scriptureId}/Section/${id}`, body, this.quiet);
+  }
+
+  /** 소프트 삭제. 아래 품이나 구절이 남아 있으면 서버가 409 */
+  deleteSection(id: number) {
+    return this.http.delete<IResponse>(`${this.url}/Section/${id}`, this.quiet);
+  }
+
+  /** 본문 검색(의미+단어). 목록 화면 안에서 오류를 보여 주려고 팝업을 끈다 */
+  search(keyword: string, take = 20) {
+    const params = new HttpParams().set('keyword', keyword).set('take', take);
+    return this.http.get<IDataResponse<ISearchHit[]>>(`${this.url}/Search`, { params, ...this.quiet });
   }
 }

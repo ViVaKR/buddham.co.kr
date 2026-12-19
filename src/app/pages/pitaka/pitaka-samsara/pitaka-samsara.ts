@@ -15,6 +15,9 @@ import { AlertService } from '@app/core/services/ui/alert.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { PitakaAccessService } from '@app/pages/pitaka/services/pitaka-access.service';
+import { ISearchHit } from '@app/pages/pitaka/interfaces/i-search-hit';
+import { pitakaErrorText } from '@app/pages/pitaka/pitaka-error';
+
 @Component({
   imports: [
     CursorAccordionTable,
@@ -45,7 +48,14 @@ export default class PitakaSamsara {
 
   readonly busy = signal(false);
   readonly message = signal<{ kind: 'ok' | 'error'; text: string } | null>(null);
-
+  // ── 제목 / 본문(의미 검색) ─────────────────
+  readonly mode = signal<'title' | 'body'>('title');
+  readonly keyword = signal('');
+  readonly hits = signal<ISearchHit[]>([]);
+  readonly searching = signal(false);
+  /** 한 번이라도 검색했는지 (처음에 "없습니다"가 뜨지 않게) */
+  readonly searched = signal(false);
+  readonly searchError = signal<string | null>(null);
   readonly rows = computed<IScriptureRow[]>(() =>
     this.service.items().map((x) => ({ ...x, basketLabel: BASKET_LABELS[x.basket] })),
   );
@@ -69,20 +79,32 @@ export default class PitakaSamsara {
       this.message.set({ kind: 'ok', text: `「${row.title}」을(를) 삭제했습니다.` });
       this.service.reload();
     } catch (e) {
-      const http = e instanceof HttpErrorResponse ? e : null;
-      const server = typeof http?.error?.message === 'string' ? http.error.message : null;
-      this.message.set({
-        kind: 'error',
-        text:
-          http?.status === 0 ? '네트워크 연결을 확인해 주세요.' :
-            http?.status === 403 ? '삭제 권한이 없습니다. (등록한 분이나 관리자만 지울 수 있습니다)' :
-              server ?? '삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.',
-      });
+      this.message.set({ kind: 'error', text: pitakaErrorText(e) });
     } finally {
       this.busy.set(false);
     }
   }
+  onKeyword(event: Event): void {
+    this.keyword.set((event.target as HTMLInputElement).value);
+  }
 
+  /** 엔터나 버튼을 눌렀을 때만 찾는다 (글자마다 부르면 임베딩 비용이 든다) */
+  async searchBody(): Promise<void> {
+    const keyword = this.keyword().trim();
+    if (keyword.length < 2 || this.searching()) return;
+    this.searching.set(true);
+    this.searchError.set(null);
+    try {
+      const res = await firstValueFrom(this.pitaka.search(keyword));
+      this.hits.set(res.content ?? []);
+      this.searched.set(true);
+    } catch (e) {
+      this.hits.set([]);
+      this.searchError.set(pitakaErrorText(e));
+    } finally {
+      this.searching.set(false);
+    }
+  }
   constructor() {
     // 편찬실에서 돌아왔을 때 새로 만든·고친 경전이 보이도록 첫 쪽부터 다시 읽는다
     this.service.reload();

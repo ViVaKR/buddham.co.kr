@@ -36,6 +36,7 @@ export const routeAccessGuard: CanActivateFn & CanActivateChildFn =
       // ─────────────────────────────────────────
       switchMap(() => {
         const roles: string[] = route.data['roles'] ?? [];
+
         const requiresAuth: boolean = route.data['requiresAuth'] ?? (roles.length > 0);
         const requiresEmailConfirmed = route.data['requiresEmailConfirmed'] as boolean | undefined;
 

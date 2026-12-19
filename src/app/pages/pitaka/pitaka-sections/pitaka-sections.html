@@ -1,1 +1,37 @@
-<p>pitaka-sections works!</p>
+<div class="mb-4 flex items-center justify-between">
+  <h2 class="font-sutra text-lg text-slate-800">품 관리</h2>
+  <button type="button" (click)="closed.emit()" class="text-sm text-slate-500 hover:text-slate-800">닫기 ✕</button>
+</div>
+
+<p class="mb-3 text-xs text-slate-500">
+  품 이름을 고치거나, 비어 있는 품을 지웁니다. 구절이 남은 품은 삭제되지 않습니다. 구절의 품을 바꾸려면 구절을 열어 위쪽 "품" 선택에서 옮기세요.
+</p>
+
+@if (message(); as m) {
+<div class="mb-3 rounded-lg px-3 py-2 text-sm"
+     [class]="m.kind === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'">{{ m.text }}</div>
+}
+
+<ul class="flex flex-col gap-2">
+  @for (s of rows(); track s.id) {
+  <li class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2">
+    @if (editingId() === s.id) {
+    <input type="text" class="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1 text-sm"
+           [value]="draft()" (input)="onDraft($event)"
+           (keydown.enter)="$event.preventDefault(); saveName(s)" (keydown.escape)="cancel()" />
+    <button type="button" (click)="saveName(s)" [disabled]="busy() || !draft().trim()"
+            class="rounded border border-amber-500 px-2 py-1 text-xs text-amber-900 hover:bg-amber-50 disabled:opacity-40">저장</button>
+    <button type="button" (click)="cancel()" class="px-1 text-xs text-slate-500 hover:text-slate-800">취소</button>
+    } @else {
+    <span class="min-w-0 flex-1 truncate font-sutra text-sm text-slate-800">{{ s.title }}</span>
+    <button type="button" (click)="startEdit(s)" [disabled]="busy()"
+            class="rounded border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40">이름
+      고침</button>
+    <button type="button" (click)="remove(s)" [disabled]="busy()"
+            class="rounded border border-red-300 px-2 py-1 text-xs text-red-700 hover:bg-red-50 disabled:opacity-40">삭제</button>
+    }
+  </li>
+  } @empty {
+  <li class="p-3 text-sm text-slate-400">아직 품이 없습니다.</li>
+  }
+</ul>

@@ -1,4 +1,5 @@
-import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
+import { afterNextRender, Component, computed, effect, inject, Injector, input, numberAttribute, signal, untracked } from '@angular/core';
+
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { IDataResponse } from '@app/core/interfaces/api/i-response';
@@ -33,7 +34,20 @@ export default class PitakaVipassana {
   readonly failed = signal(false);
   private readonly hidden = signal<ReadonlySet<number>>(new Set());
   private request = 0;
+  private readonly injector = inject(Injector);
+  /** 검색 결과에서 넘어온 ?segment= (없거나 숫자가 아니면 undefined) */
+  readonly target = input<number | undefined, unknown>(undefined, {
+    alias: 'segment',
+    transform: (value: unknown) => {
+      const n = Number(value);
+      return value === null || value === undefined || value === '' || !Number.isFinite(n) ? undefined : n;
+    },
+  });
 
+  /** 강조해서 보여 줄 구절 */
+  readonly focusId = signal<number | null>(null);
+  /** 찾던 구절이 이 경전에 없다 */
+  readonly missing = signal(false);
   /** 관리자이거나 이 경전을 등록한 본인에게만 '편찬' 링크를 보인다 */
   readonly canEdit = computed(() => this.access.canManage(this.title()?.userId));
 
@@ -68,7 +82,9 @@ export default class PitakaVipassana {
         this.segments.set([]);
         this.next.set(null);
         this.hidden.set(new Set());
-        void this.load();
+        this.focusId.set(null);
+        this.missing.set(false);
+        void this.start();
       });
     });
   }
@@ -91,6 +107,32 @@ export default class PitakaVipassana {
     }
   }
 
+  /** 첫 쪽을 읽고, 찾는 구절이 있으면 거기까지 이어서 읽는다 */
+  private async start(): Promise<void> {
+    await this.load();
+    await this.seek();
+  }
+  /** 찾는 구절이 나올 때까지 다음 쪽을 읽는다. 최대 20쪽 */
+  private async seek(): Promise<void> {
+    const target = this.target();
+    if (target === undefined) return;
+    const scriptureId = this.id();
+
+    for (let pages = 0; ; pages++) {
+      if (this.id() !== scriptureId) return; // 그 사이 다른 경전으로 이동
+      if (this.segments().some((s) => s.id === target)) {
+        this.focusId.set(target);
+        afterNextRender(
+          () => document.getElementById('seg-' + target)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+          { injector: this.injector },
+        );
+        return;
+      }
+      if (!this.next() || this.failed() || pages >= 20) break;
+      await this.load();
+    }
+    if (this.id() === scriptureId && !this.failed()) this.missing.set(true);
+  }
   isShown(edition: IEdition): boolean {
     return !this.hidden().has(edition.id);
   }
