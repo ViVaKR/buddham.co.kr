@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { ISection } from '@app/pages/pitaka/interfaces/i-pitaka';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
+import { pitakaErrorText } from '@app/pages/pitaka/pitaka-error';
 
 @Component({
   selector: 'pitaka-sections',
@@ -89,13 +90,9 @@ export class PitakaSections {
   }
 
   private fail(error: unknown): void {
-    const http = error instanceof HttpErrorResponse ? error : null;
-    const server = typeof http?.error?.message === 'string' ? http.error.message : null;
-    const text =
-      http?.status === 0 ? '네트워크 연결을 확인해 주세요.' :
-        http?.status === 403 ? '편찬 권한이 없습니다.' :
-          http?.status === 409 ? (server ?? '이 품에 구절이 남아 있어 삭제할 수 없습니다. 구절을 다른 품으로 옮기거나 지운 뒤 다시 시도하세요.') :
-            server ?? '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
-    this.message.set({ kind: 'error', text });
+    this.message.set({
+      kind: 'error',
+      text: pitakaErrorText(error, '이 품에 구절이 남아 있어 삭제할 수 없습니다. 구절을 다른 품으로 옮기거나 지운 뒤 다시 시도하세요.'),
+    })
   }
 }

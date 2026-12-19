@@ -12,7 +12,6 @@ import { CursorAccordionTable } from '@app/layout/cursor-accordion-table/cursor-
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { PitakaService } from '@app/pages/pitaka/services/pitaka.service';
 import { AlertService } from '@app/core/services/ui/alert.service';
-import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { PitakaAccessService } from '@app/pages/pitaka/services/pitaka-access.service';
 import { ISearchHit } from '@app/pages/pitaka/interfaces/i-search-hit';

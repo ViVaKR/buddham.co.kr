@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { IEdition, ISection, ISegment } from '@app/pages/pitaka/interfaces/i-pitaka';
