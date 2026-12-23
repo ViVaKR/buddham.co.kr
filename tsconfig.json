@@ -13,21 +13,21 @@
     "target": "esnext",
     "module": "preserve",
     "paths": {
-      "@app/*": ["./src/app/*"],
-      "@env/*": ["./src/environments/*"],
-      "@modules/*": ["./src/app/modules/*"],
-      "@models/*": ["./src/app/models/*"],
-      "@core/*": ["./src/app/core/*"],
-      "@pages/*": ["./src/app/pages/*"],
-      "@shared/*": ["./src/app/shared/*"],
-      "@data/*": ["./src/app/data/*"],
-      "@layout/*": ["./src/app/layout/*"],
-      "@services/*": ["./src/app/core/services/*"],
-      "@interfaces/*": ["./src/app/core/interfaces/*"],
-      "@enums/*": ["./src/app/core/enums/*"],
-      "@classes/*": ["./src/app/core/classes/*"],
-      "@pipes/*": ["./src/app/pipes/*"],
-      "@directives/*": ["./src/app/core/directives/*"]
+      "@app/*": [ "./src/app/*" ],
+      "@env/*": [ "./src/environments/*" ],
+      "@modules/*": [ "./src/app/modules/*" ],
+      "@models/*": [ "./src/app/models/*" ],
+      "@core/*": [ "./src/app/core/*" ],
+      "@pages/*": [ "./src/app/pages/*" ],
+      "@shared/*": [ "./src/app/shared/*" ],
+      "@data/*": [ "./src/app/data/*" ],
+      "@layout/*": [ "./src/app/layout/*" ],
+      "@services/*": [ "./src/app/core/services/*" ],
+      "@interfaces/*": [ "./src/app/core/interfaces/*" ],
+      "@enums/*": [ "./src/app/core/enums/*" ],
+      "@classes/*": [ "./src/app/core/classes/*" ],
+      "@pipes/*": [ "./src/app/pipes/*" ],
+      "@directives/*": [ "./src/app/core/directives/*" ]
     }
   },
   "angularCompilerOptions": {
@@ -36,10 +36,7 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "files": [],
-  "references": [
-    {
-      "path": "./tsconfig.app.json"
-    }
+  "files": [ ],
+  "references": [ { "path": "./tsconfig.app.json" }
   ]
 }

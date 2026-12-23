@@ -51,12 +51,9 @@ export default class Home {
   ];
 
   readonly mathContainer = viewChild<ElementRef<HTMLElement>>('mathContainer');
-  expression =
-    'R_{\\mu\\nu} - \\frac{1}{2}Rg_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8\\pi G}{c^4}T_{\\mu\\nu}';
-  currentWelcome = signal(
-    this.guestWelcomes[Math.floor(Math.random() * this.guestWelcomes.length)],
-  );
+  readonly expression = 'R_{\\mu\\nu} - \\frac{1}{2}Rg_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8\\pi G}{c^4}T_{\\mu\\nu}';
 
+  currentWelcome = signal(this.guestWelcomes[Math.floor(Math.random() * this.guestWelcomes.length)],);
   isVisible = signal(true);
   currentIndex = signal(0);
   currentIdx = signal(0);
@@ -64,12 +61,9 @@ export default class Home {
   isQuoteGlowing = signal(false);
   message = signal<Array<{ key: string; char: string; delay: number }> | null>(null);
 
-  // 3. Computed 활용 (반응형 로직 최적화)
   quotes = this.quotesService.getAllQuotes();
   currentQuote = computed(() => this.quotes[this.currentIndex()]);
-
   publicIp = computed(() => this.ipinfoService.getPublicIpAddress.value());
-
   fontSize = computed(() => (this.currentIdx() === 3 ? '5rem' : '4rem'));
   enterActive = signal(false);
   leaveActive = signal(false);
@@ -93,7 +87,7 @@ export default class Home {
     });
   }
 
-  // 메시지 타이머 (메소드로 분리해서 가독성 업!)
+  // 메시지 타이머
   private initMessageTimer() {
     timer(1000, 5000)
       .pipe(
@@ -172,6 +166,7 @@ export default class Home {
       this.petals.update((p) => p.filter((item) => item.id !== newPetal.id));
     }, 2000);
   }
+
   goTo(uri?: string) {
     this.router.navigate([`${uri ?? Paths.Lekhana.url}`]);
   }

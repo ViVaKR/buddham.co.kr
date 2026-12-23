@@ -36,6 +36,7 @@ export class ReplyBoard<T extends IThreadable, U extends IReply, R extends ILike
   readonly userStore = inject(UserStore);
 
   // ✅ Input 시그널 제너릭 적용
+  // 안녕..
   rootItem = input.required<T>();
   parentTitle = input<string>();
 

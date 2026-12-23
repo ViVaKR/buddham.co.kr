@@ -6,7 +6,12 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withViewTransitions
+} from '@angular/router';
 import localeKo from '@angular/common/locales/ko';
 import { routes } from './app.routes';
 import { registerLocaleData } from '@angular/common';
@@ -32,6 +37,7 @@ export const appConfig: ApplicationConfig = {
       }),
       withComponentInputBinding(),
     ),
+
     // ──────────────────────────────────────────────────────
     // 앱 초기화 — 새로고침 세션 복구
     // ──────────────────────────────────────────────────────

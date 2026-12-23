@@ -29,8 +29,8 @@ import { map } from 'rxjs';
   styleUrl: './main-layout.scss',
 })
 export default class MainLayout implements OnInit {
-  private readonly ACCORDION_STORAGE_KEY = 'viv_sidebar_opened_panels';
 
+  private readonly ACCORDION_STORAGE_KEY = 'viv_sidebar_opened_panels';
   public readonly base = inject(BaseDirective);
   title = input<string>('');
   home = input<string>('home');
@@ -40,27 +40,19 @@ export default class MainLayout implements OnInit {
   // ── UiService ────────────────────────────────────────
   uiuxService = inject(UiUxService);
   showLeft = this.uiuxService.showleft;
-
   enterClass = signal('enter-animation');
   dynamicMobileHeight = signal(0);
-
   menus = input<IMenuItem[] | null>(null);
-
   accordion = viewChild.required(MatAccordion);
   sidebarRef = viewChild<ElementRef>('sidebarContent');
   menuContent = viewChild<ElementRef>('menuContent');
-
   isMobile = this.uiuxService.isMobile;
-
   sidebarWidth = this.uiuxService.defaultSidebarSize;
-
   readonly openedPanels = signal<Set<number>>(new Set());
-
   private observer?: ResizeObserver; // ← 클래스 변수
   private heightObserver?: ResizeObserver; // 클래스 변수
-
   readonly shouldShowLeft = computed(() => {
-    // 1. 모바일이면 라우트 의도고 나발이고 일단 무조건 처음엔 닫고 시작
+    // 1. 모바일이면 일단 무조건 처음엔 닫고 시작
     if (this.isMobile()) return false;
 
     // 2. 데스트톱이면?. 라우트가 허용했고 + 사용자가 강제로 닫지 않았을때만 보여준다.

@@ -12,7 +12,14 @@ import MenuAuth from '@app/layout/menu-auth/menu-auth';
 
 @Component({
   selector: 'menu-bar',
-  imports: [MatIcon, RouterLink, MenuMain, MenuAccount, MenuAuth, MenuMainHamburger],
+  imports: [
+    MatIcon,
+    RouterLink,
+    MenuMain,
+    MenuAccount,
+    MenuAuth,
+    MenuMainHamburger
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './menu-bar.html',
   styleUrl: './menu-bar.scss',

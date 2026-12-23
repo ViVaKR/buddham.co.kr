@@ -14,7 +14,13 @@ import { LoaderService } from '@app/core/services/ui/loader.service';
 
 @Component({
   selector: 'viv-root',
-  imports: [RouterOutlet, MenuFooter, MenuLoading, MenuBar, MatIcon, MenuBreadcrumb],
+  imports: [
+    RouterOutlet,
+    MenuFooter,
+    MenuLoading,
+    MenuBar,
+    MatIcon,
+    MenuBreadcrumb],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -28,9 +34,6 @@ export class App {
   uiuxService = inject(UiUxService);
   iconService = inject(IconService);
   loader = inject(LoaderService);
-
-  // 1. 아웃라인 아이콘
-  // private matIconReg = inject(MatIconRegistry);
   showbar = this.uiuxService.showbar;
   showleft = this.uiuxService.showleft;
   showfooter = this.uiuxService.showfooter;
@@ -72,9 +75,6 @@ export class App {
         this.uiuxService.setRouteLeft(outlet.showLeft ?? true); // ✅ 의도 저장
         this.uiuxService.setFooter(outlet.showFooter ?? true);
       });
-
-    // 2. 아웃라인 아이콘
-    // this.matIconReg.setDefaultFontSetClass('material-icons-outlined');
   }
 
   toggleMenu() {
