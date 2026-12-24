@@ -3,7 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { BaseNavigatorService } from '@app/core/services/base/base-navigator.service';
 import { AlertService } from '@app/core/services/ui/alert.service';
 import { LoaderService } from '@app/core/services/ui/loader.service';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 
 @Injectable()
 export abstract class BaseService {

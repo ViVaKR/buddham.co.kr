@@ -50,5 +50,4 @@ export interface IRouteOptions {
 }
 
 export type RoleList = typeof Roles[keyof typeof Roles];
-
 export type RouteKey = 'mandala' | 'samsara' | 'karma' | 'vipassana';

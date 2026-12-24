@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, Service } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { IMenuItem } from '@app/core/interfaces/i-menu-config';
 import { SignOutService } from '@app/core/services/auth/sign-out.service';
 import { MenuCreateService } from '@app/core/services/menu/menu-create.service';
@@ -49,16 +49,15 @@ export class MenuDataService extends MenuFilterService {
   ];
 
   // * 메인메뉴
-  readonly navGroup = computed<IMenuItem[]>(() => this.filterGroups(this.create.creteRootMenu(this.rootGroups)));
-  readonly authGroup = computed<IMenuItem[]>(() => this.filterGroups(this.create.creteRootMenu(this.authGroups)));
+  readonly navGroup = computed<IMenuItem[]>(() => this.filterGroups(this.create.createRootMenu(this.rootGroups)));
+  readonly authGroup = computed<IMenuItem[]>(() => this.filterGroups(this.create.createRootMenu(this.authGroups)));
 
   // 로그인 후 풀다운 메뉴
   readonly accountGroup = computed<IMenuItem[]>(() => [
-    ...this.filterGroups(this.create.creteRootMenu(this.accountGroups)),
+    ...this.filterGroups(this.create.createRootMenu(this.accountGroups)),
     this.signOutItem,
   ]);
 
-  /** 1-3  */
   createGroupsByKeys(keys: string[], roleOverrides: Record<string, RoleList> = {}): IMenuItem[] {
     return this.create.createGroupsByKeys(keys, roleOverrides);
   }

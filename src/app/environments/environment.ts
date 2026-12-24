@@ -1,4 +1,4 @@
-import { AppEnvironment } from '@env/environment.model';
+import { AppEnvironment } from '@app/environments/environment.model';
 
 export const environment: AppEnvironment = {
   production: true,

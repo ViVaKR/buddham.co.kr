@@ -17,7 +17,7 @@ import { TruncatePipe } from '@app/core/pipes/truncate-pipe';
 import { UserStore } from '@app/core/services/auth/user.store';
 import { QnaService } from '@app/core/services/qna/qna-service';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 
 @Component({
   selector: 'thread-board',

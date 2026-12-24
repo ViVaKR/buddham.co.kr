@@ -15,7 +15,7 @@ import { AccountKarmaService } from '@app/pages/account/services/account-karma.s
 import { IUserInfoPayload, IUserInfoView } from '@app/pages/user-info/interfaces/i-user-info';
 import { FORM_TEMPLATES } from '@app/shared/constants/form.constants';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { TextStyleConfig, TextStyleSelector } from "@app/layout/text-style-selector/text-style-selector";
 import { ScrollTo } from "@app/layout/scroll-to/scroll-to";

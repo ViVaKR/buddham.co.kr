@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { IBulkCreateRequest, IBulkFillRequest, IBulkResult, IEditionRequest, IScriptureRequest, ISectionRequest, ISegment, ISegmentPage, ISegmentRequest } from '../interfaces/i-pitaka';
 import { IDataResponse, IResponse } from '@app/core/interfaces/api/i-response';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor';
 import { ISearchHit } from '../interfaces/i-search-hit';
 

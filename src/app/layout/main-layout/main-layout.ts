@@ -17,11 +17,11 @@ import { map } from 'rxjs';
 @Component({
   selector: 'main-layout',
   imports: [
+    ...MATERIAL_COMMON,
     RouterLinkWithHref,
     RouterLinkActive,
     RouterOutlet,
     CommonModule,
-    ...MATERIAL_COMMON,
     SplitComponent,
     SplitAreaComponent,
   ],

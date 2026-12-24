@@ -11,7 +11,7 @@ import { IForgotPasswordPayload } from '@pages/forgot-password/interfaces/i-forg
 import { BodyLayout } from '@layout/body-layout/body-layout';
 import { CommonModule } from '@angular/common';
 import { MATERIAL_COMMON } from '@shared/imports/material-imports';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 
 @Component({
   selector: 'forgot-password-karma',

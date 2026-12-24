@@ -1,7 +1,7 @@
 import { Service } from '@angular/core';
 import { IUserInfoComment, IUserInfoPayload, IUserInfoUpdateRole, IUserInfoView } from '../interfaces/i-user-info';
 import { BaseCursorPagedService } from '@app/core/services/base/base-cursor-paged.service';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 import { Observable } from 'rxjs';
 import { IReactionResponse } from '@app/core/interfaces/ui/i-reaction-response';
 import { ReactionType } from '@app/core/enums/reaction-type';

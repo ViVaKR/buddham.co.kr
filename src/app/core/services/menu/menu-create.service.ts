@@ -23,7 +23,7 @@ export class MenuCreateService {
       } as IMenuItem));
   }
 
-  creteRootMenu(rootGroups: IMenuItem[]): IMenuItem[] {
+  createRootMenu(rootGroups: IMenuItem[]): IMenuItem[] {
     return rootGroups.map((menu, index) => {
       return {
         ...menu,
@@ -41,7 +41,6 @@ export class MenuCreateService {
     };
   }
 
-  // ✅ Paths/NavKey 중앙에서 관리되니 서비스 수정 불필요
   getDefaultMenuItems(
     items: IMenuItem,
     roleOverrides: any = {},

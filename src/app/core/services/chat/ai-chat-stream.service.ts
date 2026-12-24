@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { IChatMessage } from '@app/core/interfaces/chat/i-chat-message';
 import { TokenStorage } from '@app/core/services/auth/token.storage';
 import { ChatStoreService } from '@app/core/services/chat/chat-store.service';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 import { v4 as uuidv4 } from 'uuid';
 
 @Service()

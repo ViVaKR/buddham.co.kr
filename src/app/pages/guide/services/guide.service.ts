@@ -6,7 +6,7 @@ import {
   IGuideView,
 } from '@app/core/interfaces/api/request/i-guide.request';
 import { Observable } from 'rxjs';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 import { IReactionResponse } from '@interfaces/ui/i-reaction-response';
 import { ReactionType } from '@enums/reaction-type';
 

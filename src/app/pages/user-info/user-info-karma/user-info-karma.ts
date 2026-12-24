@@ -10,7 +10,7 @@ import { UserInfoService } from '@app/pages/user-info/services/user-info.service
 import { IUserInfoUpdateRole, IUserInfoView } from '@app/pages/user-info/interfaces/i-user-info';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { IResponse } from '@app/core/interfaces/api/i-response';
-import { environment } from '@env/environment';
+import { environment } from '@app/environments/environment';
 import { CommonModule } from '@angular/common';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
 import { FormControlsOf, GenericFormService } from '@app/core/services/form/generic-form.service';
