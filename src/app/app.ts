@@ -1,10 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { MenuFooter } from '@layout/menu-footer/menu-footer';
 import { MenuLoading } from '@app/layout/menu-loading/menu-loading';
 import { MenuBar } from '@layout/menu-bar/menu-bar';
 import { MatIcon } from '@angular/material/icon';
-import { MenuBreadcrumb } from '@layout/menu-breadcrumb/menu-breadcrumb';
 import { DEFAULT_OUTLET_DATA, OutletData } from '@app/core/outlet-data/outlet-data.model';
 import { OutletEventService } from '@app/core/outlet-data/outlet-event.service';
 import { UiUxService } from '@app/core/services/ui/ui-ux.service';
@@ -20,11 +19,11 @@ import { LoaderService } from '@app/core/services/ui/loader.service';
     MenuLoading,
     MenuBar,
     MatIcon,
-    MenuBreadcrumb],
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {
+export class App implements OnInit {
   outletData = signal<OutletData>(DEFAULT_OUTLET_DATA);
   outletEvent = inject(OutletEventService);
 

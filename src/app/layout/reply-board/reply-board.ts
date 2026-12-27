@@ -18,10 +18,10 @@ import { AvatarUrlPipe } from '@app/core/pipes/avatar-url-pipe';
 import { TruncatePipe } from '@app/core/pipes/truncate-pipe';
 import { UserStore } from '@app/core/services/auth/user.store';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
-import { environment } from '@app/environments/environment';
 import { Observable } from 'rxjs';
 import { ReactionType } from '@enums/reaction-type';
 import { IReactionResponse } from '@interfaces/ui/i-reaction-response';
+import { environment } from '@env/environment.development';
 
 @Component({
   selector: 'reply-board',

@@ -15,7 +15,6 @@ import { AccountKarmaService } from '@app/pages/account/services/account-karma.s
 import { IUserInfoPayload, IUserInfoView } from '@app/pages/user-info/interfaces/i-user-info';
 import { FORM_TEMPLATES } from '@app/shared/constants/form.constants';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
-import { environment } from '@app/environments/environment';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { TextStyleConfig, TextStyleSelector } from "@app/layout/text-style-selector/text-style-selector";
 import { ScrollTo } from "@app/layout/scroll-to/scroll-to";
@@ -30,6 +29,7 @@ import { UniqueValidators } from '@app/core/classes/unique-validators';
 import { UserService } from '@app/core/services/auth/user.service';
 import { IUpdateFullNameRequest, IUpdatePsedonymRequest } from '@app/core/interfaces/api/request/i-auth.request';
 import { BaseDirective } from '@app/core/directives/base.directive';
+import { environment } from '@env/environment.development';
 
 @Component({
   selector: 'account-karma',

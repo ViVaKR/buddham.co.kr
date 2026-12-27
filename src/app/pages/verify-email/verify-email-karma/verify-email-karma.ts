@@ -11,9 +11,9 @@ import { FORM_TEMPLATES } from '@shared/constants/form.constants';
 import { IVerifyEmailPayload } from '@pages/verify-email/interfaces/i-verify-email';
 import { IResetPasswordPayload } from '@pages/reset-password/interfaces/i-reset-password';
 import { createVerifyEmailConfig } from '@pages/verify-email/services/verify-email.config';
-import { environment } from '@app/environments/environment';
 import { UserStore } from '@services/auth/user.store';
 import { BodyLayout } from '@layout/body-layout/body-layout';
+import { environment } from '@env/environment.development';
 
 @Component({
   selector: 'verify-email-karma',

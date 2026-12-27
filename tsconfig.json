@@ -14,7 +14,7 @@
     "module": "preserve",
     "paths": {
       "@app/*": [ "./src/app/*" ],
-      "@env/*": [ "./src/app/environments/*" ],
+      "@env/*": [ "./src/environments/*" ],
       "@modules/*": [ "./src/app/modules/*" ],
       "@models/*": [ "./src/app/models/*" ],
       "@core/*": [ "./src/app/core/*" ],

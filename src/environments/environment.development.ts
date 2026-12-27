@@ -1,11 +1,11 @@
-import { AppEnvironment } from '@app/environments/environment.model';
+import { AppEnvironment } from "@env/environment.model";
 
 export const environment: AppEnvironment = {
-  production: true,
+  production: false,
 
   app: {
-    name: 'buddham-web',
-    origin: 'https://buddham.co.kr',
+    name: 'buddham-web-dev',
+    origin: 'http://localhost:4200',
   },
 
   api: {
@@ -21,15 +21,15 @@ export const environment: AppEnvironment = {
     emailReply: 'https://buddham.co.kr',
     clientInfo: 'https://ns.text.or.kr',
     publicIp: 'https://ip.text.or.kr',
-    hubUrl: 'https://chat.buddham.co.kr/hubs/chat',
+    hubUrl: 'https://chat.buddham.co.kr/hubs/chat'
   },
 
   features: {
-    enableDebugTools: false,
+    enableDebugTools: true,
   },
 
   logging: {
-    level: 'error',
+    level: 'debug',
   },
 
   security: {
@@ -39,4 +39,5 @@ export const environment: AppEnvironment = {
   assets: {
     defaultAvatar: 'lotus.webp',
   },
-};
+
+} as const;

@@ -28,7 +28,7 @@
     "angular-split": "20.0.0",
     "glob": "15.0.8",
     "jwt-decode": "4.0.0",
-    "katex": "0.19.1",
+    "katex": "0.18.10",
     "marked": "18.4.2",
     "ngx-markdown": "22.1.1",
     "npm": "12.2.3",
