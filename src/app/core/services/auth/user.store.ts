@@ -10,6 +10,7 @@ export class UserStore extends BaseService {
   private readonly fileUploadService = inject(FileUploadService);
 
   private static readonly NO_AVATAR = 'buddha.png';
+
   public readonly defaultAvatar = '/assets/avatars/buddha.png';
 
   // ── 1. 데이터의 유일한 원천 (Single Source of Truth) ──────────────────

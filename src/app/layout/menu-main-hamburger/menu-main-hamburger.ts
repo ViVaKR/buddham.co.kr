@@ -6,8 +6,8 @@ import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';
   selector: 'menu-main-hamburger',
   imports: [...MATERIAL_COMMON],
   templateUrl: './menu-main-hamburger.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './menu-main-hamburger.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export default class MenuMainHamburger {
   private readonly menuData = inject(MenuDataService);

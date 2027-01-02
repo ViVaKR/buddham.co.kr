@@ -1,11 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Paths } from '@app/data/menu-data';
 import { AccordionTable } from '@app/layout/accordion-table/accordion-table';
 import { ACCOUNT_USER_COLUMNS } from '@app/layout/table-columns/account-user.columns';
 import { BodyLayout } from '@app/layout/body-layout/body-layout';
-import { LoadingErrorWrapper } from '@app/layout/loading-error-wrapper/loading-error-wrapper';
 import { TitleLayout } from '@app/layout/title-layout/title-layout';
 import { AccountService } from '@app/pages/account/services/account.service';
 import { MATERIAL_COMMON } from '@app/shared/imports/material-imports';

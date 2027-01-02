@@ -1,12 +1,11 @@
 import { ViewportScroller } from '@angular/common';
-import { inject, Injectable, NgZone } from '@angular/core';
+import { inject, NgZone, Service } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { IBottomSheet } from '@app/core/interfaces/ui/i-bottom-sheet';
 import { BottomSheet } from '@app/layout/bottom-sheet/bottom-sheet';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AlertService {
-
   private bottomSheet = inject(MatBottomSheet);
   private ngZone = inject(NgZone);
   private viewportScroller = inject(ViewportScroller);

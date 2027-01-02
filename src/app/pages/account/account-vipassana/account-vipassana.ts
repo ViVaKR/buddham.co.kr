@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { BaseDirective } from '@app/core/directives/base.directive';
 
 @Component({
   selector: 'account-vipassana',

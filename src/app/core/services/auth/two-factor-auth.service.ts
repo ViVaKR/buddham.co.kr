@@ -1,14 +1,13 @@
 import { HttpContext } from '@angular/common/http';
-import { effect, inject, Injectable, Service, signal } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { SKIP_ERROR_POPUP } from '@app/core/interceptors/http-error-interceptor';
-import { IDataResponse, IResponse } from '@app/core/interfaces/api/i-response';
+import { IDataResponse } from '@app/core/interfaces/api/i-response';
 import { IAuthIdentity } from '@app/core/interfaces/api/identity/i-auth.identity';
 import { ITwoFactorSetupIdentity } from '@app/core/interfaces/api/identity/i-two-factor-setup.identity';
 import { ITwoFactorVerifyIdentity } from '@app/core/interfaces/api/identity/i-two-factor-verify.identity';
 import { IRecoveryCodeLoginRequest } from '@app/core/interfaces/api/request/i-recovery-code-login.request';
 import { ITwoFactorLoginRequest } from '@app/core/interfaces/api/request/i-two-factor-login.request';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { DeviceFingerprinterService } from '@app/core/services/auth/device-fingerprinter.service';
 import { TokenStorage } from '@app/core/services/auth/token.storage';
 import { BaseService } from '@app/core/services/base/base.service';
 import { Observable, tap } from 'rxjs';

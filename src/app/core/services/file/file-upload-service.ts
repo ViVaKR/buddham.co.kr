@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/http';
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 import { PsStatus } from '@app/core/enums/ps-status';
 import { IDataResponse } from '@app/core/interfaces/api/i-response';
 import { IFileRequest } from '@app/core/interfaces/api/request/i-file.request';
@@ -18,7 +18,7 @@ const ENDPOINTS: Record<UploadChoice, string> = {
   video: 'FileManager/Video',
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class FileUploadService extends BaseService {
 
   // ── Subjects ────────────────────────────────────────────────────────────
